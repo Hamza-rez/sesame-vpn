@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
     private String state = "DISCONNECTED", label = "", cc = "";
     private boolean userStop = false;
     private volatile long startedAt = 0;
+    private volatile boolean tunnelStarted = false; // vrai seulement après startVPN
 
     // ------------------------------------------------------------ cycle de vie
     @Override
@@ -170,6 +171,7 @@ public class MainActivity extends Activity {
                 label = a.optString("label"); cc = a.optString("cc");
                 final String cfg = buildConfig(a.optString("config"), a.optString("user"), a.optString("pass"));
                 userStop = false;
+                tunnelStarted = false;
                 setState("CONNECTING", "Connexion à " + label + "…");
                 bindEngine(() -> startFlow(cfg));
                 break;
@@ -264,6 +266,7 @@ public class MainActivity extends Activity {
         if (cfg == null) return;
         pool.execute(() -> {
             startedAt = System.currentTimeMillis();
+            tunnelStarted = true;
             try { svc.startVPN(cfg); }
             catch (Exception e) { setState("ERROR", "Démarrage impossible : " + e.getMessage()); }
         });
@@ -305,10 +308,13 @@ public class MainActivity extends Activity {
             if (st == null) return;
             switch (st) {
                 case "CONNECTED":
-                    setState("CONNECTED", null); break;
+                    if (tunnelStarted || state.equals("CONNECTED")) setState("CONNECTED", null);
+                    else if (state.equals("DISCONNECTED")) setState("CONNECTED", null); // VPN déjà actif au lancement
+                    break;
                 case "NOPROCESS": case "EXITING":
                     // l'ancien tunnel s'arrête juste après un changement de serveur : on l'ignore
-                    if (System.currentTimeMillis() - startedAt < 4000 && state.equals("CONNECTING")) break;
+                    // état initial envoyé à l'abonnement, ou fin de l'ancien tunnel : ce n'est pas un échec
+                    if (state.equals("CONNECTING") && (!tunnelStarted || System.currentTimeMillis() - startedAt < 4000)) break;
                     if (userStop || state.equals("DISCONNECTED")) setState("DISCONNECTED", null);
                     else if (state.equals("CONNECTED")) setState("ERROR", "La connexion a été coupée.");
                     else if (state.equals("CONNECTING")) setState("ERROR", "La connexion a échoué. Essaie un autre serveur.");
@@ -318,7 +324,7 @@ public class MainActivity extends Activity {
                 case "USER_VPN_PERMISSION_CANCELLED": case "USER_VPN_PASSWORD_CANCELLED":
                     setState("DISCONNECTED", "Annulé."); break;
                 default:
-                    if (!state.equals("CONNECTED") && !userStop) setState("CONNECTING", null);
+                    if (tunnelStarted && !state.equals("CONNECTED") && !userStop) setState("CONNECTING", null);
             }
         }
     };
