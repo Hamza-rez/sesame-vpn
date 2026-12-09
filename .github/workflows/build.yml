@@ -1,0 +1,106 @@
+name: Construire Sésame VPN
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: APK Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Copier l'interface
+        run: cp ui/index.html android/app/src/main/assets/index.html
+      - name: Compiler
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+      - name: Renommer
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Sesame-VPN.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sesame-VPN-Android
+          path: Sesame-VPN.apk
+
+  test-android:
+    name: Test sur émulateur Android
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Sesame-VPN-Android
+      - name: Activer KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Lancer l'appli et vérifier
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r Sesame-VPN.apk
+            adb logcat -c
+            adb shell am start -n com.hamza.sesame/.MainActivity
+            sleep 40
+            adb exec-out screencap -p > ecran-1.png
+            adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell am start -n com.hamza.sesame/.MainActivity; sleep 5
+            adb exec-out screencap -p > ecran-2.png
+            adb logcat -d > logcat.txt
+            if grep -q "FATAL EXCEPTION" logcat.txt; then echo "PLANTAGE DÉTECTÉ"; grep -A 30 "FATAL EXCEPTION" logcat.txt; exit 1; fi
+            adb shell pidof com.hamza.sesame || (echo "L'appli ne tourne plus"; exit 1)
+            echo "Appli lancée sans plantage"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Test-Android-captures
+          path: |
+            ecran-*.png
+            logcat.txt
+
+  windows:
+    name: Programme Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer les outils
+        run: pip install pywebview pyinstaller
+      - name: Télécharger le moteur OpenVPN officiel
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force engine | Out-Null
+          $url = $null
+          try {
+            $page = (Invoke-WebRequest -UseBasicParsing https://openvpn.net/community-downloads/).Content
+            $all = [regex]::Matches($page, 'https://swupdate\.openvpn\.org/community/releases/OpenVPN-[0-9.]+-I[0-9]+-amd64\.msi') | ForEach-Object { $_.Value } | Sort-Object -Unique
+            $url = $all | Sort-Object { [version](($_ -replace '.*OpenVPN-([0-9.]+)-I.*','$1')) } | Select-Object -Last 1
+          } catch { Write-Host "Page indisponible : $_" }
+          if (-not $url) { $url = 'https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.10-I001-amd64.msi' }
+          Write-Host "MSI : $url"
+          Invoke-WebRequest -UseBasicParsing $url -OutFile engine/openvpn.msi
+          $sig = Get-AuthenticodeSignature engine/openvpn.msi
+          Write-Host "Signature : $($sig.Status) - $($sig.SignerCertificate.Subject)"
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'OpenVPN') { throw "Signature OpenVPN invalide" }
+      - name: Construire Sesame-VPN.exe
+        run: >
+          pyinstaller --noconfirm --onefile --windowed --uac-admin
+          --name Sesame-VPN --icon windows/icon.ico
+          --add-data "ui/index.html;ui"
+          --add-data "engine/openvpn.msi;engine"
+          windows/sesame.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sesame-VPN-Windows
+          path: dist/Sesame-VPN.exe
