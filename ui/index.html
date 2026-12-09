@@ -279,6 +279,7 @@ function bridge(method,args){
   return Demo.call(method,args);
 }
 window.__resolve=function(id,json){const p=pending[id];if(!p)return;delete pending[id];let r;try{r=JSON.parse(json)}catch(e){r={error:'Réponse invalide'}};if(r&&r.error)p.rej(new Error(r.error));else p.res(r);};
+window.onEngineReady=function(){closeOv();toast('Moteur prêt ✓ Tu peux te connecter.')};
 window.onNative=function(ev){
   if(typeof ev==='string'){try{ev=JSON.parse(ev)}catch(e){return}}
   if(ev.type==='state') setState(ev.state,ev.msg);
@@ -498,6 +499,7 @@ async function checkEngine(silent){
   try{const r=await bridge('engine',{});engineOk=!!r.ok;
     const e=$('#engine');e.className='engine '+(engineOk?'ok':'bad');e.textContent=engineOk?'● Moteur prêt':'● Moteur à installer';
     if(!engineOk&&!silent)showEngineModal(r);
+    if(engineOk&&$('#ov').classList.contains('on'))onEngineReady();
     return engineOk;
   }catch(err){return false}
 }
@@ -514,6 +516,7 @@ function showEngineModal(r){
     $('#instBtn').innerHTML='<span class="spin"></span> En cours…';
     try{await bridge('installEngine',{});}catch(e){toast(e.message)}
     if(!android){await checkEngine(true);closeOv();if(engineOk)toast('Moteur installé ✓');}
+    else{$('#instBtn').textContent='Ouvrir Play Store';toast('Installe OpenVPN for Android, puis reviens dans Sésame.',6000);}
   };
 }
 function closeOv(){$('#ov').classList.remove('on')}
