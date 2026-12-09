@@ -29,6 +29,11 @@ ENGINE=0
 if [ -n "$VC" ] && curl -sfL -o engine.apk "https://f-droid.org/repo/de.blinkt.openvpn_${VC}.apk" && adb install -r engine.apk; then ENGINE=1; fi
 echo "moteur installé : $ENGINE"
 
+echo "== 1b. Simulation d'un opérateur qui bloque vpngate.net"
+adb root >/dev/null 2>&1; sleep 3
+for ip in $(getent ahostsv4 www.vpngate.net | awk '{print $1}' | sort -u); do
+  adb shell iptables -I OUTPUT -d "$ip" -j REJECT && echo "vpngate.net bloqué ($ip)"
+done
 echo "== 2. Lancement"
 adb logcat -c
 adb shell am start -n com.hamza.sesame/.MainActivity
@@ -65,5 +70,6 @@ adb logcat -d -s Sesame SesameJS > res/sesame.txt
 echo "===== Journal Sésame ====="; cat res/sesame.txt | tail -60
 if grep -q "FATAL EXCEPTION" res/logcat.txt; then echo "PLANTAGE"; grep -A 30 "FATAL EXCEPTION" res/logcat.txt; exit 1; fi
 grep -q "LISTE " res/sesame.txt || { echo "La liste des serveurs ne s'est pas chargée"; exit 1; }
+grep "LISTE depuis" res/sesame.txt
 if [ "$ENGINE" = 1 ]; then grep -q "ETAT CONNECTED" res/sesame.txt && echo "RÉSULTAT : connexion VPN réussie" || echo "RÉSULTAT : pas de connexion VPN (voir captures)"; fi
 exit 0
