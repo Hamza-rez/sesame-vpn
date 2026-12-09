@@ -324,17 +324,17 @@ async function refresh(){
     $('#metaList').textContent=`${servers.length} serveurs dans ${nc} pays · mis à jour à ${new Date().toTimeString().slice(0,5)}`;
     if(!servers.length) $('#metaList').textContent='Aucun serveur reçu. Vérifie ta connexion internet puis actualise (⟳).';
   }catch(e){$('#metaList').textContent='Impossible de charger la liste : '+e.message+' · Réessaie avec ⟳';}
-  renderList();renderFav();renderQuick();
+  renderList();renderFav();renderQuick();checkWatch();
 }
 function parseCsv(csv){
-  servers=[];byCountry={};
+  servers=[];byCountry={};const ips=new Set();
   const lines=csv.replace(/\r/g,'').split('\n');
   for(const ln of lines){
     if(!ln||ln[0]==='*'||ln[0]==='#')continue;
     const c=ln.split(',');if(c.length<15)continue;
     const s={host:c[0],ip:c[1],score:+c[2]||0,ping:+c[3]||0,speed:+c[4]||0,country:c[5],cc:(c[6]||'').toUpperCase(),
       sessions:+c[7]||0,uptime:+c[8]||0,log:c[11],op:c[12],b64:c[c.length-1]};
-    if(!s.b64||!s.cc)continue;
+    if(!s.b64||!s.cc||ips.has(s.ip))continue;ips.add(s.ip);
     try{s.cfg=b64utf8(s.b64);s.proto=proto(s.cfg)}catch(e){continue}
     servers.push(s);(byCountry[s.cc]=byCountry[s.cc]||[]).push(s);
   }
@@ -374,13 +374,22 @@ function renderList(){
     if(so==='speed')return B.speed-A.speed;
     if(so==='az')return cname(a).localeCompare(cname(b),'fr');
     return rank(B)-rank(A)});
-  $('#list').innerHTML=ccs.length?countryRows(ccs):(servers.length?`<div class="empty"><b>Aucun pays trouvé</b>Ce pays n'est pas disponible en ce moment sur le réseau gratuit. Réessaie plus tard ou ajoute ton propre serveur dans « Mes serveurs ».</div>`:'');
+  let empty='';
+  if(!ccs.length&&servers.length){const w=findCc(q);
+    empty=`<div class="empty"><b>${w?esc(cname(w))+' : pas de serveur gratuit en ce moment':'Aucun pays trouvé'}</b>Le réseau gratuit n'a pas de serveur dans ce pays aujourd'hui. Les pays changent au fil des heures.`+
+      (w?`<div style="margin-top:14px"><button class="btn pri" data-watch="${w}">★ Surveiller ${esc(cname(w))}</button></div><div class="meta" style="margin-top:8px">Sésame te préviendra dès qu'un serveur apparaît. Pour l'avoir tout de suite : ton propre serveur dans « Mes serveurs ».</div>`:'')+`</div>`}
+  $('#list').innerHTML=ccs.length?countryRows(ccs):empty;
 }
+function findCc(q){q=q.trim().toLowerCase();if(!q)return null;const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  for(const k in FR){if(n(FR[k])===n(q)||k.toLowerCase()===q)return k}
+  for(const k in FR){if(n(FR[k]).startsWith(n(q)))return k}return null}
+function watchCc(cc){settings.watch=settings.watch||[];if(!settings.watch.includes(cc))settings.watch.push(cc);if(!settings.fav.includes(cc))settings.fav.push(cc);saveSettings();renderFav();renderList();toast(cname(cc)+' ajouté à tes pays surveillés ★');}
+function checkWatch(){(settings.watch||[]).forEach(cc=>{if(byCountry[cc]){toast('🎉 '+cname(cc)+' est disponible maintenant !',6000);addLog(cname(cc)+' disponible : '+byCountry[cc].length+' serveur(s)')}})}
 function renderFav(){
   const ccs=settings.fav.filter(cc=>byCountry[cc]);
   const miss=settings.fav.filter(cc=>!byCountry[cc]);
   $('#favList').innerHTML=(ccs.length?countryRows(ccs):'')+
-    (miss.length?`<div class="meta" style="margin-top:8px">Indisponibles pour l'instant : ${miss.map(c=>esc(cname(c))).join(', ')}</div>`:'')+
+    (miss.length?`<div class="card" style="padding:12px 14px;margin-top:8px"><div class="meta" style="margin:0 0 8px">Surveillés, pas de serveur pour l'instant :</div><div class="quick">${miss.map(c=>`<span class="chip">${flag(c)}${esc(cname(c))}</span>`).join('')}</div></div>`:'')+
     (!settings.fav.length?`<div class="empty"><b>Pas encore de favoris</b>Dans l'onglet Pays, appuie sur ★ à côté d'un pays.</div>`:'');
 }
 function renderQuick(){
@@ -417,6 +426,8 @@ async function connectTo(target){
   if(state==='CONNECTED'||state==='CONNECTING'){await bridge('disconnect',{}).catch(()=>{});await wait(900)}
   const eng=await checkEngine();if(!eng)return;
   current=target;showDest();
+  try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+  toast('Connexion : '+target.label.split(' · ')[0]+'…');
   setState('CONNECTING','Connexion à '+target.label+'…');
   addLog('→ Connexion : '+target.label);
   try{await bridge('connect',{config:target.cfg,user:target.user||'',pass:target.pass||'',label:target.label,cc:target.cc||''});}
@@ -506,6 +517,7 @@ document.addEventListener('click',e=>{
     if(k>=0)settings.fav.splice(k,1);else settings.fav.push(cc);saveSettings();renderList();renderFav();renderQuick();return}
   const tg=e.target.closest('[data-toggle]');if(tg){tg.parentElement.classList.toggle('open');return}
   const mi=e.target.closest('[data-mine]');if(mi){connectMine(+mi.dataset.mine);return}
+  const wt=e.target.closest('[data-watch]');if(wt){watchCc(wt.dataset.watch);return}
   const dl=e.target.closest('[data-del]');if(dl){settings.mine.splice(+dl.dataset.del,1);saveSettings();renderMine();return}
   const tb=e.target.closest('.tab');if(tb){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tb));
     document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+tb.dataset.p));}

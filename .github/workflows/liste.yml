@@ -1,31 +1,40 @@
 name: Copie de la liste des serveurs
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/liste.yml']
+    paths: ['.github/workflows/liste.yml', '.github/scripts/fusion.py']
 permissions:
   contents: write
+concurrency: liste
 jobs:
   copie:
     runs-on: ubuntu-latest
     steps:
-      - name: Télécharger la liste VPN Gate
+      - uses: actions/checkout@v4
+        with:
+          path: src
+      - name: Reprendre la liste précédente
         run: |
           mkdir out && cd out
-          for i in 1 2 3; do
-            curl -sfL --max-time 60 -o servers.csv http://www.vpngate.net/api/iphone/ && grep -q '#HostName' servers.csv && break
-            sleep 20
+          git init -q -b liste
+          git fetch -q --depth 1 "https://github.com/${{ github.repository }}" liste && git checkout -q FETCH_HEAD -- . || echo "première fois"
+      - name: Relever la liste VPN Gate (plusieurs fois)
+        run: |
+          cd out
+          for i in 1 2 3 4; do
+            curl -sfL --max-time 60 -o "r$i.csv" http://www.vpngate.net/api/iphone/ || true
+            sleep 25
           done
-          grep -q '#HostName' servers.csv || { echo "Liste indisponible"; exit 1; }
-          echo "$(grep -c ',' servers.csv) lignes"
+          ls r*.csv 2>/dev/null && grep -l '#HostName' r*.csv || { echo "Liste indisponible"; exit 1; }
+          python3 ../src/.github/scripts/fusion.py r*.csv
+          rm -f r*.csv
       - name: Publier dans la branche liste
         run: |
           cd out
-          git init -q -b liste
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add servers.csv
+          git add servers.csv seen.json
           git commit -qm "Liste du $(date -u '+%Y-%m-%d %H:%M') UTC"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" liste
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:liste

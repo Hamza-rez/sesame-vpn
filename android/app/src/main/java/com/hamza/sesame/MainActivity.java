@@ -129,13 +129,19 @@ public class MainActivity extends Activity {
         JSONObject r = new JSONObject();
         switch (m) {
             case "servers": {
-                String txt = null; Exception last = null;
-                for (String u : new String[]{"http://www.vpngate.net/api/iphone/", "https://raw.githubusercontent.com/Hamza-rez/sesame-vpn/liste/servers.csv", "https://www.vpngate.net/api/iphone/", "https://cdn.jsdelivr.net/gh/Hamza-rez/sesame-vpn@liste/servers.csv"}) {
-                    try { txt = get(u, 20000); if (txt.contains("#HostName")) { Log.i("Sesame", "LISTE depuis " + u); break; } txt = null; }
-                    catch (Exception e) { last = e; txt = null; }
+                // source directe (fraîche) + copie GitHub cumulée sur 12 h (plus de pays) ; secours jsDelivr
+                StringBuilder all = new StringBuilder();
+                for (String u : new String[]{"http://www.vpngate.net/api/iphone/",
+                        "https://raw.githubusercontent.com/Hamza-rez/sesame-vpn/liste/servers.csv"}) {
+                    try { String t = get(u, 15000); if (t.contains("#HostName")) { all.append(t).append('\n'); Log.i("Sesame", "LISTE depuis " + u); } }
+                    catch (Exception e) { Log.i("Sesame", "LISTE échec " + u + " : " + e.getMessage()); }
                 }
-                if (txt == null) throw new Exception("aucune source de serveurs ne répond. Vérifie que tu as internet, puis réessaie.");
-                r.put("csv", txt);
+                if (all.length() == 0) {
+                    try { String t = get("https://cdn.jsdelivr.net/gh/Hamza-rez/sesame-vpn@liste/servers.csv", 20000); if (t.contains("#HostName")) all.append(t); }
+                    catch (Exception ignored) {}
+                }
+                if (all.length() == 0) throw new Exception("aucune source de serveurs ne répond. Vérifie que tu as internet, puis réessaie.");
+                r.put("csv", all.toString());
                 break;
             }
             case "myip": {

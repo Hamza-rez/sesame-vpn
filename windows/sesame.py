@@ -282,15 +282,27 @@ class Api:
             return {"error": str(ex)}
 
     def m_servers(self, a):
-        last = None
-        for u in LIST_URLS:
+        # source directe (fraîche) + copie GitHub cumulée sur 12 h (plus de pays) ; secours jsDelivr
+        parts = []
+        for u in (LIST_URLS[0], LIST_URLS[1]):
             try:
-                txt = http_get(u, 20)
+                txt = http_get(u, 15)
                 if "#HostName" in txt:
-                    return {"csv": txt}
-            except Exception as ex:
-                last = ex
-        raise RuntimeError("aucune source de serveurs ne répond. Vérifie ta connexion internet.")
+                    parts.append(txt)
+            except Exception:
+                pass
+        if not parts:
+            for u in LIST_URLS[2:]:
+                try:
+                    txt = http_get(u, 20)
+                    if "#HostName" in txt:
+                        parts.append(txt)
+                        break
+                except Exception:
+                    pass
+        if not parts:
+            raise RuntimeError("aucune source de serveurs ne répond. Vérifie ta connexion internet.")
+        return {"csv": "\n".join(parts)}
 
     def m_myip(self, a):
         for u in IP_URLS:
