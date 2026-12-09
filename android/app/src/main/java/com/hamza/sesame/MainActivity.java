@@ -244,7 +244,7 @@ public class MainActivity extends Activity {
         pendingConfig = cfg;
         try {
             Intent i = svc.prepare(getPackageName());
-            if (i != null) { startActivityForResult(i, REQ_API); return; }
+            if (i != null) { waiting("Coche « Je fais confiance à cette application » puis OK"); startActivityForResult(i, REQ_API); return; }
             stepVpnPermission();
         } catch (Exception e) {
             setState("ERROR", "Moteur VPN : " + e.getMessage());
@@ -254,7 +254,7 @@ public class MainActivity extends Activity {
     private void stepVpnPermission() throws RemoteException {
         try { svc.registerStatusCallback(callback); } catch (Exception ignored) {}
         Intent v = svc.prepareVPNService();
-        if (v != null) { startActivityForResult(v, REQ_VPN); return; }
+        if (v != null) { waiting("Accepte la demande de connexion VPN"); startActivityForResult(v, REQ_VPN); return; }
         stepStart();
     }
 
@@ -291,6 +291,7 @@ public class MainActivity extends Activity {
             setState("DISCONNECTED", "Autorisation refusée.");
             return;
         }
+        setState("CONNECTING", "Connexion à " + label + "…"); // relance le délai côté interface
         try {
             if (req == REQ_API) stepVpnPermission();
             else if (req == REQ_VPN) stepStart();
@@ -348,6 +349,11 @@ public class MainActivity extends Activity {
             if (msg != null) o.put("msg", msg);
             emit(o);
         } catch (Exception ignored) {}
+    }
+
+    private void waiting(String msg) {
+        Log.i("Sesame", "ATTENTE " + msg);
+        try { JSONObject o = new JSONObject(); o.put("type", "waiting"); o.put("msg", msg); emit(o); } catch (Exception ignored) {}
     }
 
     private void log(String msg) {

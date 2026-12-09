@@ -43,6 +43,7 @@ if [ "$ENGINE" = 1 ]; then
   echo "== 3. Connexion"
   adb shell input tap $((W/2)) $((H*28/100)); sleep 6
   shot 3-autorisation-1
+  tap_text "(I trust this application\.?|Je fais confiance.*)" ; sleep 1
   tap_text "(OK|Allow|Autoriser)" ; sleep 4
   shot 4-autorisation-2
   tap_text "(OK|Allow|Autoriser)" ; sleep 3
