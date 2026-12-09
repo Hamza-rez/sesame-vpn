@@ -14,7 +14,10 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.provider.OpenableColumns;
+import android.util.Log;
+import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -72,6 +75,13 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 return loader.shouldInterceptRequest(r.getUrl());
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage m) {
+                Log.i("SesameJS", m.message() + " (" + m.lineNumber() + ")");
+                return true;
             }
         });
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
@@ -331,6 +341,7 @@ public class MainActivity extends Activity {
 
     private void setState(String st, String msg) {
         state = st;
+        Log.i("Sesame", "ETAT " + st + (msg != null ? " : " + msg : ""));
         try {
             JSONObject o = new JSONObject();
             o.put("type", "state"); o.put("state", st);
@@ -340,6 +351,7 @@ public class MainActivity extends Activity {
     }
 
     private void log(String msg) {
+        Log.i("Sesame", "OPENVPN " + msg);
         try { JSONObject o = new JSONObject(); o.put("type", "log"); o.put("msg", msg); emit(o); } catch (Exception ignored) {}
     }
 

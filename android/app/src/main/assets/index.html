@@ -318,6 +318,7 @@ async function refresh(){
     const r=await bridge('servers',{});
     parseCsv(r.csv||'');
     const nc=Object.keys(byCountry).length;
+    console.log('LISTE '+servers.length+' serveurs, '+nc+' pays : '+Object.keys(byCountry).join(','));
     $('#metaList').textContent=`${servers.length} serveurs dans ${nc} pays · mis à jour à ${new Date().toTimeString().slice(0,5)}`;
     if(!servers.length) $('#metaList').textContent='Aucun serveur reçu. Vérifie ta connexion internet puis actualise (⟳).';
   }catch(e){$('#metaList').textContent='Impossible de charger la liste : '+e.message+' · Réessaie avec ⟳';}
