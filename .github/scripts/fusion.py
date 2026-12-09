@@ -1,8 +1,8 @@
-"""Fusionne plusieurs relevés VPN Gate sur 12 h.
+"""Fusionne plusieurs relevés VPN Gate sur 6 h.
 L'API ne renvoie qu'une partie des serveurs à chaque appel : en cumulant les relevés,
 on attrape aussi les pays rares (Arabie saoudite, Émirats, Égypte…) quand ils apparaissent."""
 import json, os, sys, time
-GARDE = 12 * 3600
+GARDE = 6 * 3600
 now = int(time.time())
 seen = {}
 if os.path.exists("seen.json"):

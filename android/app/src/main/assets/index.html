@@ -342,7 +342,9 @@ function parseCsv(csv){
 }
 function rank(s){ // ping bas + débit + score ; en mode 4G, TCP 443 passe devant
   const p=s.ping>0?s.ping:400; const tcp=/TCP 443/.test(s.proto)?(settings.mobile!==false?1000:3):0;
-  return s.speed/1e6*1.2 - p*0.35 + Math.log10(1+s.score)*4 + tcp;
+  const officiel=/^public-vpn-/.test(s.host)?60:0; // serveurs de l'université de Tsukuba : les plus fiables
+  const seul=(byCountry[s.cc]||[]).length<2?-25:0;  // un pays à un seul serveur n'a pas de solution de repli
+  return s.speed/1e6*1.2 - p*0.35 + Math.log10(1+s.score)*4 + tcp + officiel + seul;
 }
 function countryRows(ccs){
   return ccs.map(cc=>{
@@ -433,9 +435,9 @@ async function connectTo(target){
   try{await bridge('connect',{config:target.cfg,user:target.user||'',pass:target.pass||'',label:target.label,cc:target.cc||''});}
   catch(e){setState('ERROR',e.message)}
 }
-function connectCountry(cc,i,attempt){i=i||0;const s=byCountry[cc]&&byCountry[cc][i];if(!s)return toast('Serveur indisponible, actualise la liste.');
+function connectCountry(cc,i,attempt,auto){i=i||0;const s=byCountry[cc]&&byCountry[cc][i];if(!s)return toast('Serveur indisponible, actualise la liste.');
   settings.last={cc,host:s.host};saveSettings();
-  connectTo({label:cname(cc,s.country)+' · '+s.host,cc,cfg:patchVpnGate(s.cfg),user:'vpn',pass:'vpn',server:s,country:cc,index:i,attempt:attempt||1});}
+  connectTo({label:cname(cc,s.country)+' · '+s.host,cc,cfg:patchVpnGate(s.cfg),user:'vpn',pass:'vpn',server:s,country:cc,index:i,attempt:attempt||1,auto:!!auto,tried:(current&&auto&&current.tried)||[]});}
 /* Bascule automatique : si un serveur gratuit échoue, on essaie le suivant du même pays */
 function onFailure(wasConnected){
   const c=current;if(!c||userStopped)return false;
@@ -445,16 +447,22 @@ function onFailure(wasConnected){
   }
   if(!wasConnected&&c.country!=null&&settings.failover!==false){
     const arr=byCountry[c.country]||[];const next=c.index+1;
-    if(c.attempt<4&&next<arr.length){toast(`Serveur ${c.attempt} indisponible, essai du suivant…`);addLog('↻ Bascule vers '+arr[next].host);setTimeout(()=>connectCountry(c.country,next,c.attempt+1),700);return true}
+    if(c.attempt<6&&next<arr.length){toast(`Serveur ${c.attempt} indisponible, essai du suivant…`);addLog('↻ Bascule vers '+arr[next].host);setTimeout(()=>connectCountry(c.country,next,c.attempt+1,c.auto),700);return true}
+    // plus de serveur dans ce pays : en connexion rapide, on passe au meilleur pays suivant
+    if(c.auto){const tried=[...(c.tried||[]),c.country];
+      const nextCc=Object.keys(byCountry).filter(k=>!tried.includes(k)).sort((a,b)=>rank(byCountry[b][0])-rank(byCountry[a][0]))[0];
+      if(nextCc&&tried.length<4){toast(cname(c.country)+' indisponible, essai : '+cname(nextCc)+'…');addLog('↻ Pays suivant : '+cname(nextCc));
+        current.tried=tried;setTimeout(()=>connectCountry(nextCc,0,1,true),700);return true}}
+    toast('Aucun serveur de '+cname(c.country)+' n\'accepte la connexion maintenant. Essaie un autre pays.',6000);
   }
   return false;
 }
 function connectMine(i){const m=settings.mine[i];if(!m)return;settings.last={mine:i};saveSettings();connectTo({label:m.name,cc:m.cc,cfg:m.cfg,user:m.user,pass:m.pass,mineIndex:i});}
 function quickConnect(){
   if(settings.last&&settings.last.mine!=null&&settings.mine[settings.last.mine])return connectMine(settings.last.mine);
-  if(settings.last&&settings.last.cc&&byCountry[settings.last.cc])return connectCountry(settings.last.cc,0);
+  if(settings.last&&settings.last.cc&&byCountry[settings.last.cc])return connectCountry(settings.last.cc,0,1,true);
   const all=Object.keys(byCountry);if(!all.length)return toast('La liste des serveurs n\'est pas encore chargée.');
-  all.sort((a,b)=>rank(byCountry[b][0])-rank(byCountry[a][0]));connectCountry(all[0],0);
+  all.sort((a,b)=>rank(byCountry[b][0])-rank(byCountry[a][0]));current=null;connectCountry(all[0],0,1,true);
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function showDest(){
