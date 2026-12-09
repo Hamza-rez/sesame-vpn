@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sésame VPN</title>
+<style>
+:root{
+  --bg1:#0A1630; --bg2:#1A0E3A; --card:rgba(255,255,255,.065); --card2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.12); --txt:#EEF2FF; --mut:#A9B4D6; --teal:#22D3C5; --teal2:#14B8A6;
+  --amber:#FFB547; --rose:#FF5D8F; --vio:#8B7CFF; --ok:#34E39A; --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#120C30}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI",Roboto,system-ui,sans-serif;color:var(--txt);
+  background:radial-gradient(1200px 700px at 10% -10%,#173E6B 0%,transparent 60%),
+             radial-gradient(900px 600px at 110% 10%,#4A1D6E 0%,transparent 55%),
+             linear-gradient(160deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+input{font:inherit;color:var(--txt)}
+.app{display:grid;grid-template-columns:380px 1fr;gap:18px;height:100vh;padding:18px}
+/* ---------- panneau gauche ---------- */
+.left,.right{min-width:0}
+.left{display:flex;flex-direction:column;gap:14px;min-height:0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal),var(--vio));box-shadow:0 6px 22px rgba(34,211,197,.35)}
+.brand h1{font-size:21px;margin:0;letter-spacing:.3px}
+.brand small{display:block;color:var(--mut);font-size:12px}
+.engine{margin-left:auto;font-size:11.5px;padding:5px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.engine.ok{color:var(--ok);border-color:rgba(52,227,154,.35)}
+.engine.bad{color:var(--amber);border-color:rgba(255,181,71,.4)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(10px)}
+.hero{padding:22px 18px;text-align:center;position:relative;overflow:hidden}
+.ring{width:176px;height:176px;margin:4px auto 14px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:0;border-radius:50%;padding:4px;
+  background:conic-gradient(from 0deg,var(--vio),var(--teal),var(--vio));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none}
+.state-CONNECTING .ring:before{animation:spin 1.2s linear infinite;opacity:1}
+.state-CONNECTED .ring:before{background:conic-gradient(var(--ok),var(--teal),var(--ok));opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.power{position:relative;z-index:1;width:140px;height:140px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,#3B4C8A,#1C2452);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 14px 40px rgba(0,0,0,.45);transition:.25s}
+.power:hover{transform:scale(1.03)}
+.state-CONNECTED .power{background:radial-gradient(circle at 30% 25%,#2BE3B0,#0E8F7E);box-shadow:0 0 0 10px rgba(52,227,154,.12),0 14px 50px rgba(20,184,166,.55)}
+.state-CONNECTING .power{background:radial-gradient(circle at 30% 25%,#FFC768,#D9851A)}
+.power svg{width:56px;height:56px}
+.st{font-size:20px;font-weight:700;margin:0}
+.sub{color:var(--mut);font-size:13px;margin-top:4px;min-height:18px}
+.timer{font-variant-numeric:tabular-nums;font-size:13px;color:var(--teal);margin-top:6px;min-height:17px}
+.loc{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left}
+.loc .t{font-size:12px;color:var(--mut)}
+.loc .v{font-weight:600}
+.flag{width:30px;height:21px;border-radius:4px;object-fit:cover;flex:none;background:var(--card2);display:inline-grid;place-items:center;font-size:10px;font-weight:700;color:var(--mut);overflow:hidden}
+.ipgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ipbox{padding:11px 13px}
+.ipbox .t{font-size:11.5px;color:var(--mut)}
+.ipbox .v{font-weight:600;font-size:14px;margin-top:2px;word-break:break-all}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;display:flex;align-items:center;gap:7px}
+.chip:hover{background:var(--card2)}
+.chip .flag{width:20px;height:14px}
+/* ---------- panneau droit ---------- */
+.right{display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:6px;padding:6px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid var(--line);margin-bottom:12px}
+.tab{flex:1;padding:10px 8px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:7px}
+.tab.on{background:linear-gradient(135deg,rgba(34,211,197,.22),rgba(139,124,255,.25));color:var(--txt);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.pane{display:none;flex:1;min-height:0;flex-direction:column}
+.pane.on{display:flex}
+.toolbar{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.search{flex:1;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.search input{flex:1;background:none;border:0;outline:0;padding:11px 0}
+select{font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;outline:0}
+select option{background:#1B1F45}
+.btn{padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--card2)}
+.btn.pri{background:linear-gradient(135deg,var(--teal2),#0EA5A0);border:0;color:#04201D}
+.btn.warn{background:linear-gradient(135deg,var(--amber),#F0902A);border:0;color:#2A1600}
+.btn.dan{color:var(--rose)}
+.meta{font-size:12px;color:var(--mut);margin:-2px 2px 8px}
+.list{flex:1;overflow:auto;padding-right:4px}
+.list::-webkit-scrollbar{width:8px}.list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:8px}
+.country{margin-bottom:8px;overflow:hidden}
+.crow{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+.crow:hover{background:rgba(255,255,255,.04)}
+.cname{font-weight:600}
+.cinfo{font-size:12px;color:var(--mut);margin-top:2px}
+.grow{flex:1;min-width:0}
+.bars{display:flex;gap:2px;align-items:flex-end;height:16px}
+.bars i{width:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+.bars i.f{background:var(--teal)}
+.star{font-size:18px;color:rgba(255,255,255,.3);padding:4px}
+.star.on{color:var(--amber)}
+.go{padding:8px 13px;border-radius:10px;background:linear-gradient(135deg,var(--teal2),#0EA5A0);color:#04201D;font-weight:700;font-size:13px}
+.servers{display:none;border-top:1px solid var(--line);background:rgba(0,0,0,.16)}
+.country.open .servers{display:block}
+.srv{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:9px 14px 9px 56px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.05)}
+.srv .h{font-weight:600;font-size:13px}
+.srv .m{color:var(--mut)}
+.pill{padding:3px 8px;border-radius:99px;background:var(--card2);font-size:11.5px;white-space:nowrap}
+.pill.g{color:var(--ok)}.pill.y{color:var(--amber)}.pill.r{color:var(--rose)}
+.empty{padding:40px 20px;text-align:center;color:var(--mut)}
+.empty b{display:block;color:var(--txt);font-size:16px;margin-bottom:6px}
+.form{padding:16px;display:grid;gap:10px;margin-bottom:12px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut)}
+.field input{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}
+.field input:focus{border-color:var(--teal)}
+.log{flex:1;overflow:auto;font-family:Consolas,monospace;font-size:12px;line-height:1.5;padding:12px 14px;white-space:pre-wrap;color:#BFE9E3}
+.help{overflow:auto;padding:18px 20px;font-size:14px;line-height:1.6}
+.help h3{margin:16px 0 6px;color:var(--teal);font-size:15px}
+.help h3:first-child{margin-top:0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:8px 0;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid var(--line);cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:#22D3C5;margin-top:2px;flex:none}
+.opt small{color:var(--mut)}
+.note{padding:12px 14px;border-radius:12px;margin:10px 0;font-size:13.5px;line-height:1.5}
+.note.y{background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.35)}
+.note.t{background:rgba(34,211,197,.1);border:1px solid rgba(34,211,197,.3)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:#1E2557;border:1px solid var(--line);padding:11px 18px;border-radius:12px;font-size:13.5px;transition:.3s;z-index:9;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.overlay{position:fixed;inset:0;background:rgba(5,8,25,.72);display:none;place-items:center;z-index:8;padding:20px}
+.overlay.on{display:grid}
+.modal{max-width:460px;padding:24px;text-align:center}
+.modal h2{margin:6px 0 8px}
+.modal p{color:var(--mut);font-size:14px;line-height:1.55}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.25);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+/* ---------- mobile ---------- */
+@media (max-width:820px){
+  body{overflow:auto}
+  body{background-attachment:scroll}
+  .app{grid-template-columns:minmax(0,1fr);height:auto;min-height:100vh;padding:14px 12px 96px}
+  .toolbar{flex-wrap:wrap}.search{flex:1 1 100%}
+  .crow{gap:9px;padding:11px 10px}.crow .bars{display:none}
+  .go{padding:8px 10px}
+  .engine{font-size:10.5px}
+  .toast{bottom:92px}
+  .ring{width:150px;height:150px}.power{width:118px;height:118px}
+  .right{min-height:70vh}
+  .tabs{position:fixed;left:10px;right:10px;bottom:10px;z-index:5;margin:0;background:rgba(14,18,48,.92);backdrop-filter:blur(14px)}
+  .tab{flex-direction:column;gap:3px;font-size:11px;padding:8px 4px}
+  .tab span.full{display:none}
+  .list,.log,.help{overflow:visible}
+  .srv{padding-left:14px;grid-template-columns:1fr auto auto}
+  .srv .hidem{display:none}
+}
+</style>
+</head>
+<body class="state-DISCONNECTED">
+<div class="app">
+  <!-- ======= GAUCHE ======= -->
+  <section class="left">
+    <div class="brand">
+      <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#04201D" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div>
+      <div><h1>Sésame</h1><small>VPN personnel · Hamza</small></div>
+      <div class="engine" id="engine">Vérification…</div>
+    </div>
+
+    <div class="card hero">
+      <div class="ring"><button class="power" id="power" title="Connecter / Déconnecter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>
+      </button></div>
+      <p class="st" id="st">Déconnecté</p>
+      <div class="sub" id="sub">Choisis un pays ou appuie sur le bouton</div>
+      <div class="timer" id="timer"></div>
+      <div class="sub" id="stats" style="font-variant-numeric:tabular-nums"></div>
+    </div>
+
+    <div class="card loc">
+      <span class="flag" id="locFlag">—</span>
+      <div class="grow"><div class="t">Destination</div><div class="v" id="locName">Meilleur serveur disponible</div></div>
+      <button class="btn" id="changeBtn">Changer</button>
+    </div>
+
+    <div class="ipgrid">
+      <div class="card ipbox"><div class="t">Adresse IP visible</div><div class="v" id="ip">—</div></div>
+      <div class="card ipbox"><div class="t">Pays visible</div><div class="v" id="ipc">—</div></div>
+    </div>
+
+    <div>
+      <div class="meta" style="margin-bottom:8px">Accès rapide</div>
+      <div class="quick" id="quick"></div>
+    </div>
+  </section>
+
+  <!-- ======= DROITE ======= -->
+  <section class="right">
+    <nav class="tabs">
+      <button class="tab on" data-p="pays">🌍 <span>Pays</span></button>
+      <button class="tab" data-p="fav">★ <span>Favoris</span></button>
+      <button class="tab" data-p="mine">🔑 <span>Mes <span class="full">serveurs</span></span></button>
+      <button class="tab" data-p="log">📜 <span>Journal</span></button>
+      <button class="tab" data-p="help">⚙ <span>Réglages</span></button>
+    </nav>
+
+    <div class="pane on" id="p-pays">
+      <div class="toolbar">
+        <div class="search">🔎<input id="q" placeholder="Rechercher un pays…"></div>
+        <select id="sort">
+          <option value="best">Les meilleurs</option>
+          <option value="ping">Ping le plus bas</option>
+          <option value="speed">Plus rapides</option>
+          <option value="az">A → Z</option>
+        </select>
+        <button class="btn" id="refresh" title="Actualiser">⟳</button>
+      </div>
+      <div class="meta" id="metaList">Chargement des serveurs…</div>
+      <div class="list" id="list"></div>
+    </div>
+
+    <div class="pane" id="p-fav">
+      <div class="meta">Tes pays favoris. Appuie sur ★ dans la liste des pays pour en ajouter.</div>
+      <div class="list" id="favList"></div>
+    </div>
+
+    <div class="pane" id="p-mine">
+      <div class="card form">
+        <div style="font-weight:700">Ajouter un serveur (.ovpn)</div>
+        <div class="meta" style="margin:0">Ton propre serveur, un fichier Proton VPN gratuit, un serveur de ton université… Tout fichier OpenVPN fonctionne.</div>
+        <div class="row">
+          <label class="field">Nom<input id="mName" placeholder="ex. Mon serveur Madrid"></label>
+          <label class="field">Code pays (2 lettres)<input id="mCc" maxlength="2" placeholder="ES"></label>
+        </div>
+        <div class="row">
+          <label class="field">Identifiant (si demandé)<input id="mUser" autocomplete="off"></label>
+          <label class="field">Mot de passe (si demandé)<input id="mPass" type="password" autocomplete="off"></label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="mPick">📂 Choisir le fichier .ovpn</button>
+          <span class="meta" id="mFile" style="margin:auto 0">Aucun fichier</span>
+          <button class="btn pri" id="mAdd" style="margin-left:auto">Ajouter</button>
+        </div>
+      </div>
+      <div class="list" id="mineList"></div>
+    </div>
+
+    <div class="pane" id="p-log">
+      <div class="toolbar"><div class="meta" style="flex:1;margin:0">Détails techniques de la connexion</div><button class="btn" id="clearLog">Effacer</button></div>
+      <div class="card log" id="log"></div>
+    </div>
+
+    <div class="pane" id="p-help">
+      <div class="card help">
+        <h3>Réglages</h3>
+        <label class="opt"><input type="checkbox" id="optFail"> <span><b>Bascule automatique</b><br><small>Si un serveur gratuit ne répond pas, Sésame essaie tout seul les suivants du même pays (jusqu'à 4).</small></span></label>
+        <label class="opt"><input type="checkbox" id="optRec"> <span><b>Reconnexion automatique</b><br><small>Si la connexion est coupée pendant un appel, Sésame se reconnecte au même pays.</small></span></label>
+        <label class="opt"><input type="checkbox" id="optMob"> <span><b>Mode 4G / réseau mobile</b><br><small>Choisit d'abord les serveurs « TCP 443 » : ils ressemblent à du trafic web ordinaire et passent le mieux sur les réseaux mobiles. Laisse activé si tu n'as que la 4G.</small></span></label>
+        <h3>Couper internet si le VPN tombe (Android)</h3>
+        <div class="note y"><b>Attention en 4G.</b> Si tu actives « Bloquer les connexions sans VPN », ton téléphone n'aura <b>plus du tout internet</b> dès que le VPN tombe, comme si la 4G était coupée. Si ça t'arrive : ouvre Sésame et reconnecte, ou désactive ce réglage.</div>
+        Paramètres du téléphone → <b>Réseau / Connexions</b> → <b>VPN</b> → ⚙ à côté de <b>OpenVPN for Android</b> → active <b>VPN permanent</b> et <b>Bloquer les connexions sans VPN</b>. Rien ne sort alors sans passer par le tunnel.
+        <h3>Comment ça marche</h3>
+        Sésame affiche la liste en direct des serveurs publics gratuits du réseau <b>VPN Gate</b> (université de Tsukuba, Japon). Tu choisis un pays, Sésame prend le meilleur serveur de ce pays et te connecte. Le pays affiché par les sites et les applis devient celui du serveur.
+        <div class="note y"><b>À savoir.</b> Ces serveurs sont prêtés par des bénévoles. Le nombre de pays change d'heure en heure (souvent Japon, Corée, États-Unis, Thaïlande, Vietnam, Russie…). Ils gardent un journal des connexions pendant environ deux semaines. Parfait pour les appels, la recherche et les applis bloquées. Pour des échanges confidentiels (patients, données sensibles), utilise plutôt <b>Mes serveurs</b> avec ton propre serveur.</div>
+        <h3>Si un pays n'apparaît pas</h3>
+        Actualise la liste (⟳) un peu plus tard. Ou ajoute un fichier .ovpn de ce pays dans <b>Mes serveurs</b> : Proton VPN gratuit en donne pour plusieurs pays, et un petit serveur loué chez Vultr ou Hetzner te donne le pays de ton choix.
+        <h3>Si la connexion échoue</h3>
+        Essaie un autre serveur du même pays (ouvre le pays, choisis une autre ligne). Les serveurs « TCP 443 » passent le mieux à travers les réseaux qui bloquent les VPN.
+        <h3>Applis bancaires</h3>
+        Les banques marocaines refusent souvent les IP étrangères. Déconnecte Sésame le temps d'utiliser ton appli bancaire.
+        <h3>Légal</h3>
+        Utiliser un VPN est légal au Maroc. En voyage, c'est la loi du pays où tu te trouves qui s'applique.
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="ov"><div class="card modal" id="ovBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== Pont vers le natif (Windows / Android / démo) ================== */
+const pending={}; let seq=0;
+function bridge(method,args){
+  args=args||{};
+  if(window.pywebview&&window.pywebview.api) return window.pywebview.api.call(method,args).then(r=>{if(r&&r.error) throw new Error(r.error);return r});
+  if(window.AndroidBridge) return new Promise((res,rej)=>{const id=++seq;pending[id]={res,rej};AndroidBridge.request(id,method,JSON.stringify(args));});
+  return Demo.call(method,args);
+}
+window.__resolve=function(id,json){const p=pending[id];if(!p)return;delete pending[id];let r;try{r=JSON.parse(json)}catch(e){r={error:'Réponse invalide'}};if(r&&r.error)p.rej(new Error(r.error));else p.res(r);};
+window.onNative=function(ev){
+  if(typeof ev==='string'){try{ev=JSON.parse(ev)}catch(e){return}}
+  if(ev.type==='state') setState(ev.state,ev.msg);
+  else if(ev.type==='log') addLog(ev.msg);
+  else if(ev.type==='bytes'&&state==='CONNECTED') $('#stats').textContent=`↓ ${size(ev.rx)}   ↑ ${size(ev.tx)}`;
+};
+
+/* ================== Utilitaires ================== */
+const $=s=>document.querySelector(s);
+const names=(()=>{try{return new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){return null}})();
+function cname(cc,fallback){try{return (names&&names.of(cc.toUpperCase()))||fallback||cc}catch(e){return fallback||cc}}
+function flag(cc,cls){cc=(cc||'').toLowerCase();if(!/^[a-z]{2}$/.test(cc))return `<span class="flag ${cls||''}">VPN</span>`;
+  return `<span class="flag ${cls||''}"><img src="https://flagcdn.com/w80/${cc}.png" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith(document.createTextNode('${cc.toUpperCase()}'))"></span>`}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||3200)}
+function addLog(m){const l=$('#log');const d=new Date().toTimeString().slice(0,8);l.textContent+=`[${d}] ${m}\n`;if(l.textContent.length>60000)l.textContent=l.textContent.slice(-40000);l.scrollTop=l.scrollHeight}
+function size(b){b=+b||0;return b>=1e9?(b/1e9).toFixed(2)+' Go':b>=1e6?(b/1e6).toFixed(1)+' Mo':Math.round(b/1e3)+' Ko'}
+function mbps(bps){return (bps/1e6).toFixed(bps>=1e8?0:1)}
+function b64utf8(b){const bin=atob(b.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function proto(cfgTxt){const p=(cfgTxt.match(/^\s*proto\s+(\w+)/m)||[])[1]||'';const port=(cfgTxt.match(/^\s*remote\s+\S+\s+(\d+)/m)||[])[1]||'';return (p.replace('-client','').toUpperCase()+' '+port).trim()}
+function quality(s){const p=s.ping||999;if(p<80&&s.speed>2e7)return 4;if(p<150&&s.speed>8e6)return 3;if(p<300)return 2;return 1}
+function bars(n){let h='';for(let i=1;i<=4;i++)h+=`<i class="${i<=n?'f':''}" style="height:${3+i*3}px"></i>`;return `<span class="bars">${h}</span>`}
+
+/* ================== État ================== */
+let servers=[];       // liste VPN Gate
+let byCountry={};     // cc -> [servers]
+let settings={fav:[],mine:[],last:null};
+let current=null;     // {label,cc}
+let state='DISCONNECTED', t0=0, timerH=null;
+
+async function loadSettings(){try{const r=await bridge('load',{});if(r&&r.value)settings=Object.assign(settings,JSON.parse(r.value))}catch(e){}}
+function saveSettings(){bridge('save',{value:JSON.stringify(settings)}).catch(()=>{})}
+
+/* ================== Serveurs ================== */
+async function refresh(){
+  $('#metaList').innerHTML='<span class="spin"></span> Chargement des serveurs…';
+  try{
+    const r=await bridge('servers',{});
+    parseCsv(r.csv||'');
+    const nc=Object.keys(byCountry).length;
+    $('#metaList').textContent=`${servers.length} serveurs dans ${nc} pays · mis à jour à ${new Date().toTimeString().slice(0,5)}`;
+    if(!servers.length) $('#metaList').textContent='Aucun serveur reçu. Vérifie ta connexion internet puis actualise (⟳).';
+  }catch(e){$('#metaList').textContent='Impossible de charger la liste : '+e.message+' · Réessaie avec ⟳';}
+  renderList();renderFav();renderQuick();
+}
+function parseCsv(csv){
+  servers=[];byCountry={};
+  const lines=csv.replace(/\r/g,'').split('\n');
+  for(const ln of lines){
+    if(!ln||ln[0]==='*'||ln[0]==='#')continue;
+    const c=ln.split(',');if(c.length<15)continue;
+    const s={host:c[0],ip:c[1],score:+c[2]||0,ping:+c[3]||0,speed:+c[4]||0,country:c[5],cc:(c[6]||'').toUpperCase(),
+      sessions:+c[7]||0,uptime:+c[8]||0,log:c[11],op:c[12],b64:c[c.length-1]};
+    if(!s.b64||!s.cc)continue;
+    try{s.cfg=b64utf8(s.b64);s.proto=proto(s.cfg)}catch(e){continue}
+    servers.push(s);(byCountry[s.cc]=byCountry[s.cc]||[]).push(s);
+  }
+  for(const cc in byCountry) byCountry[cc].sort((a,b)=>rank(b)-rank(a));
+}
+function rank(s){ // ping bas + débit + score ; en mode 4G, TCP 443 passe devant
+  const p=s.ping>0?s.ping:400; const tcp=/TCP 443/.test(s.proto)?(settings.mobile!==false?1000:3):0;
+  return s.speed/1e6*1.2 - p*0.35 + Math.log10(1+s.score)*4 + tcp;
+}
+function countryRows(ccs){
+  return ccs.map(cc=>{
+    const arr=byCountry[cc];const b=arr[0];const fav=settings.fav.includes(cc);
+    const srv=arr.slice(0,12).map((s,i)=>`
+      <div class="srv">
+        <div><div class="h">${esc(s.host)}</div><div class="m">${esc(s.proto)} · ${s.sessions} connectés<span class="hidem"> · ${esc(s.op||'').slice(0,28)}</span></div></div>
+        <span class="pill ${s.ping&&s.ping<100?'g':s.ping<250?'y':'r'}">${s.ping?s.ping+' ms':'? ms'}</span>
+        <span class="pill hidem">${mbps(s.speed)} Mb/s</span>
+        <button class="go" data-cc="${cc}" data-i="${i}">Connecter</button>
+      </div>`).join('');
+    return `<div class="card country" id="c-${cc}">
+      <div class="crow" data-toggle="${cc}">
+        ${flag(cc)}
+        <div class="grow"><div class="cname">${esc(cname(cc,b.country))}</div>
+          <div class="cinfo">${arr.length} serveur${arr.length>1?'s':''} · meilleur : ${b.ping?b.ping+' ms':'—'} · ${mbps(b.speed)} Mb/s</div></div>
+        ${bars(quality(b))}
+        <button class="star ${fav?'on':''}" data-star="${cc}" title="Favori">★</button>
+        <button class="go" data-cc="${cc}" data-i="0">Connecter</button>
+      </div>
+      <div class="servers">${srv}</div>
+    </div>`}).join('');
+}
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase();const so=$('#sort').value;
+  let ccs=Object.keys(byCountry).filter(cc=>!q||cname(cc,byCountry[cc][0].country).toLowerCase().includes(q)||cc.toLowerCase()===q);
+  ccs.sort((a,b)=>{const A=byCountry[a][0],B=byCountry[b][0];
+    if(so==='ping')return (A.ping||999)-(B.ping||999);
+    if(so==='speed')return B.speed-A.speed;
+    if(so==='az')return cname(a).localeCompare(cname(b),'fr');
+    return rank(B)-rank(A)});
+  $('#list').innerHTML=ccs.length?countryRows(ccs):(servers.length?`<div class="empty"><b>Aucun pays trouvé</b>Ce pays n'est pas disponible en ce moment sur le réseau gratuit. Réessaie plus tard ou ajoute ton propre serveur dans « Mes serveurs ».</div>`:'');
+}
+function renderFav(){
+  const ccs=settings.fav.filter(cc=>byCountry[cc]);
+  const miss=settings.fav.filter(cc=>!byCountry[cc]);
+  $('#favList').innerHTML=(ccs.length?countryRows(ccs):'')+
+    (miss.length?`<div class="meta" style="margin-top:8px">Indisponibles pour l'instant : ${miss.map(c=>esc(cname(c))).join(', ')}</div>`:'')+
+    (!settings.fav.length?`<div class="empty"><b>Pas encore de favoris</b>Dans l'onglet Pays, appuie sur ★ à côté d'un pays.</div>`:'');
+}
+function renderQuick(){
+  const top=[...settings.fav.filter(c=>byCountry[c]),...Object.keys(byCountry).sort((a,b)=>rank(byCountry[b][0])-rank(byCountry[a][0]))];
+  const seen=[...new Set(top)].slice(0,6);
+  $('#quick').innerHTML=seen.map(cc=>`<button class="chip" data-cc="${cc}" data-i="0">${flag(cc)}${esc(cname(cc))}</button>`).join('')||'<span class="meta">—</span>';
+}
+function renderMine(){
+  $('#mineList').innerHTML=settings.mine.length?settings.mine.map((m,i)=>`
+    <div class="card country"><div class="crow">
+      ${flag(m.cc)}
+      <div class="grow"><div class="cname">${esc(m.name)}</div><div class="cinfo">${esc(proto(m.cfg)||'OpenVPN')}${m.user?' · avec identifiant':''}</div></div>
+      <button class="btn dan" data-del="${i}">Supprimer</button>
+      <button class="go" data-mine="${i}">Connecter</button>
+    </div></div>`).join(''):`<div class="empty"><b>Aucun serveur personnel</b>Ajoute un fichier .ovpn ci-dessus.</div>`;
+}
+
+/* ================== Préparation de la configuration ================== */
+function patchVpnGate(cfg){
+  // 1) retirer les anciennes valeurs, 2) PUIS trouver le bloc <ca> (sinon l'index se décale)
+  let L=cfg.replace(/\r/g,'').split('\n').filter(l=>!/^\s*(data-ciphers|data-ciphers-fallback|ncp-ciphers|resolv-retry|connect-retry-max|mssfix|ping|ping-restart|persist-tun)\b/.test(l));
+  const add=['data-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-128-CBC','data-ciphers-fallback AES-128-CBC','connect-retry-max 2','resolv-retry 10',
+    // réseau mobile (4G) : paquets un peu plus petits + détection rapide d'une connexion morte
+    'mssfix 1360','ping 10','ping-restart 60','persist-tun'];
+  const i=L.findIndex(l=>/^\s*<(ca|cert|key|tls-auth|tls-crypt)>/.test(l));
+  if(i>=0)L.splice(i,0,...add);else L.push(...add);
+  return L.join('\n');
+}
+
+/* ================== Connexion ================== */
+let userStopped=false;
+async function connectTo(target){
+  userStopped=false;
+  if(state==='CONNECTED'||state==='CONNECTING'){await bridge('disconnect',{}).catch(()=>{});await wait(900)}
+  const eng=await checkEngine();if(!eng)return;
+  current=target;showDest();
+  setState('CONNECTING','Connexion à '+target.label+'…');
+  addLog('→ Connexion : '+target.label);
+  try{await bridge('connect',{config:target.cfg,user:target.user||'',pass:target.pass||'',label:target.label,cc:target.cc||''});}
+  catch(e){setState('ERROR',e.message)}
+}
+function connectCountry(cc,i,attempt){i=i||0;const s=byCountry[cc]&&byCountry[cc][i];if(!s)return toast('Serveur indisponible, actualise la liste.');
+  settings.last={cc,host:s.host};saveSettings();
+  connectTo({label:cname(cc,s.country)+' · '+s.host,cc,cfg:patchVpnGate(s.cfg),user:'vpn',pass:'vpn',server:s,country:cc,index:i,attempt:attempt||1});}
+/* Bascule automatique : si un serveur gratuit échoue, on essaie le suivant du même pays */
+function onFailure(wasConnected){
+  const c=current;if(!c||userStopped)return false;
+  if(wasConnected&&settings.autoReconnect!==false){
+    if(c.country!=null){toast('Connexion coupée, reconnexion…');addLog('↻ Reconnexion automatique');setTimeout(()=>connectCountry(c.country,c.index,1),1500);return true}
+    if(c.mineIndex!=null){toast('Connexion coupée, reconnexion…');setTimeout(()=>connectMine(c.mineIndex),1500);return true}
+  }
+  if(!wasConnected&&c.country!=null&&settings.failover!==false){
+    const arr=byCountry[c.country]||[];const next=c.index+1;
+    if(c.attempt<4&&next<arr.length){toast(`Serveur ${c.attempt} indisponible, essai du suivant…`);addLog('↻ Bascule vers '+arr[next].host);setTimeout(()=>connectCountry(c.country,next,c.attempt+1),700);return true}
+  }
+  return false;
+}
+function connectMine(i){const m=settings.mine[i];if(!m)return;settings.last={mine:i};saveSettings();connectTo({label:m.name,cc:m.cc,cfg:m.cfg,user:m.user,pass:m.pass,mineIndex:i});}
+function quickConnect(){
+  if(settings.last&&settings.last.mine!=null&&settings.mine[settings.last.mine])return connectMine(settings.last.mine);
+  if(settings.last&&settings.last.cc&&byCountry[settings.last.cc])return connectCountry(settings.last.cc,0);
+  const all=Object.keys(byCountry);if(!all.length)return toast('La liste des serveurs n\'est pas encore chargée.');
+  all.sort((a,b)=>rank(byCountry[b][0])-rank(byCountry[a][0]));connectCountry(all[0],0);
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function showDest(){
+  if(!current)return;$('#locFlag').outerHTML=flag(current.cc).replace('class="flag ','id="locFlag" class="flag ');
+  $('#locName').textContent=current.label;
+}
+function setState(s,msg){
+  const prev=state;state=s;document.body.className='state-'+s;
+  const T={DISCONNECTED:'Déconnecté',CONNECTING:'Connexion…',CONNECTED:'Protégé',ERROR:'Échec de connexion'};
+  $('#st').textContent=T[s]||s;
+  $('#sub').textContent=msg||(s==='CONNECTED'&&current?current.label:s==='DISCONNECTED'?'Choisis un pays ou appuie sur le bouton':'');
+  if(msg)addLog(msg);
+  if(s==='CONNECTED'&&prev!=='CONNECTED'){t0=Date.now();clearInterval(timerH);timerH=setInterval(tick,1000);tick();setTimeout(myIp,1500);toast('Connecté ✓');}
+  if(s!=='CONNECTED'){clearInterval(timerH);$('#timer').textContent='';}
+  clearTimeout(window._cto);
+  if(s==='CONNECTING'){const tgt=current;window._cto=setTimeout(()=>{if(state==='CONNECTING'&&current===tgt){bridge('disconnect',{}).catch(()=>{});setState('ERROR','Délai dépassé : le serveur ne répond pas.')}},50000)}
+  if(s==='DISCONNECTED'&&prev==='CONNECTED'){myIp();}
+  if(s==='ERROR'){ if(onFailure(prev==='CONNECTED'))return;
+    toast('La connexion a échoué. Essaie un autre serveur ou un autre pays.',4500);setTimeout(()=>{if(state==='ERROR')setState('DISCONNECTED')},4000);}
+  if(s!=='CONNECTED')$('#stats').textContent='';
+}
+function tick(){const d=Math.floor((Date.now()-t0)/1000);const h=String(Math.floor(d/3600)).padStart(2,'0'),m=String(Math.floor(d%3600/60)).padStart(2,'0'),x=String(d%60).padStart(2,'0');$('#timer').textContent=`⏱ ${h}:${m}:${x}`}
+async function myIp(){
+  $('#ip').textContent='…';$('#ipc').textContent='…';
+  try{const r=await bridge('myip',{});const j=JSON.parse(r.json||'{}');
+    $('#ip').textContent=j.ip||'—';$('#ipc').innerHTML=j.country_code?`${flag(j.country_code)} ${esc(cname(j.country_code,j.country))}`:'—';
+  }catch(e){$('#ip').textContent='—';$('#ipc').textContent='—'}
+}
+
+/* ================== Moteur ================== */
+let engineOk=false;
+async function checkEngine(silent){
+  try{const r=await bridge('engine',{});engineOk=!!r.ok;
+    const e=$('#engine');e.className='engine '+(engineOk?'ok':'bad');e.textContent=engineOk?'● Moteur prêt':'● Moteur à installer';
+    if(!engineOk&&!silent)showEngineModal(r);
+    return engineOk;
+  }catch(err){return false}
+}
+function showEngineModal(r){
+  const android=r.platform==='android';
+  $('#ovBody').innerHTML=`<div style="font-size:40px">🔐</div><h2>Une dernière étape</h2>
+   <p>${android?'Sur Android, Sésame utilise le moteur <b>OpenVPN for Android</b> (gratuit, open source) pour créer le tunnel. Installe-le une seule fois, puis reviens ici. Sésame le pilote ensuite tout seul.':'Sésame a besoin du moteur <b>OpenVPN</b> (gratuit, officiel). Il est inclus : clique sur Installer, accepte la fenêtre Windows, c\'est fait en 30 secondes.'}</p>
+   <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+   <button class="btn" onclick="closeOv()">Plus tard</button>
+   <button class="btn pri" id="instBtn">${android?'Ouvrir Play Store':'Installer le moteur'}</button></div>
+   ${android?'<p style="font-size:12.5px;margin-top:14px">Pas de Play Store ? <a href="#" style="color:var(--teal)" onclick="bridge(\'openUrl\',{url:\'https://f-droid.org/packages/de.blinkt.openvpn/\'});return false">Version F-Droid</a></p>':''}`;
+  $('#ov').classList.add('on');
+  $('#instBtn').onclick=async()=>{
+    $('#instBtn').innerHTML='<span class="spin"></span> En cours…';
+    try{await bridge('installEngine',{});}catch(e){toast(e.message)}
+    if(!android){await checkEngine(true);closeOv();if(engineOk)toast('Moteur installé ✓');}
+  };
+}
+function closeOv(){$('#ov').classList.remove('on')}
+
+/* ================== Évènements ================== */
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-cc]');if(go){e.stopPropagation();connectCountry(go.dataset.cc,+go.dataset.i||0);return}
+  const st=e.target.closest('[data-star]');if(st){e.stopPropagation();const cc=st.dataset.star;const k=settings.fav.indexOf(cc);
+    if(k>=0)settings.fav.splice(k,1);else settings.fav.push(cc);saveSettings();renderList();renderFav();renderQuick();return}
+  const tg=e.target.closest('[data-toggle]');if(tg){tg.parentElement.classList.toggle('open');return}
+  const mi=e.target.closest('[data-mine]');if(mi){connectMine(+mi.dataset.mine);return}
+  const dl=e.target.closest('[data-del]');if(dl){settings.mine.splice(+dl.dataset.del,1);saveSettings();renderMine();return}
+  const tb=e.target.closest('.tab');if(tb){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tb));
+    document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+tb.dataset.p));}
+});
+$('#power').onclick=async()=>{
+  if(state==='CONNECTED'||state==='CONNECTING'){userStopped=true;setState('DISCONNECTED','Déconnexion…');await bridge('disconnect',{}).catch(()=>{});}
+  else quickConnect();
+};
+$('#changeBtn').onclick=()=>document.querySelector('.tab[data-p="pays"]').click();
+$('#q').oninput=renderList;$('#sort').onchange=renderList;$('#refresh').onclick=refresh;
+$('#clearLog').onclick=()=>$('#log').textContent='';
+let picked=null;
+$('#mPick').onclick=async()=>{try{const r=await bridge('pickFile',{});if(r&&r.text){picked=r.text;$('#mFile').textContent=r.name||'Fichier chargé';if(!$('#mName').value)$('#mName').value=(r.name||'').replace(/\.ovpn$/i,'');}}catch(e){toast(e.message)}};
+$('#mAdd').onclick=()=>{
+  if(!picked)return toast('Choisis d\'abord un fichier .ovpn');
+  if(!/^\s*remote\s+/m.test(picked))return toast('Ce fichier ne ressemble pas à une configuration OpenVPN.');
+  settings.mine.push({name:$('#mName').value||'Mon serveur',cc:($('#mCc').value||'').toUpperCase(),user:$('#mUser').value,pass:$('#mPass').value,cfg:picked});
+  saveSettings();renderMine();picked=null;$('#mFile').textContent='Aucun fichier';['#mName','#mCc','#mUser','#mPass'].forEach(s=>$(s).value='');toast('Serveur ajouté ✓');
+};
+
+/* ================== Mode démo (navigateur, pour l'aperçu) ================== */
+const Demo={call(m,a){
+  if(m==='servers'){const d=[['JP','Japan',12,92e6],['KR','Korea Republic of',38,61e6],['US','United States',140,44e6],['TH','Thailand',75,30e6],['VN','Viet Nam',90,22e6],['RU','Russian Federation',110,18e6],['DE','Germany',35,80e6],['ID','Indonesia',120,12e6]];
+    let csv='*vpn_servers\n#HostName,IP,Score,Ping,Speed,CountryLong,CountryShort,NumVpnSessions,Uptime,TotalUsers,TotalTraffic,LogType,Operator,Message,OpenVPN_ConfigData_Base64\n';
+    const cfg=btoa('client\ndev tun\nproto tcp\nremote 1.2.3.4 443\n<ca>\n</ca>\n');
+    d.forEach(([cc,n,p,s],k)=>{for(let i=0;i<3+k%3;i++)csv+=`public-vpn-${k}${i},1.2.3.${i},${900000-i*1000},${p+i*7},${s-i*4e6},${n},${cc},${20+i},86400000,1000,1,2weeks,Volontaire ${i},,${cfg}\n`});
+    return Promise.resolve({csv:csv+'*'})}
+  if(m==='engine')return Promise.resolve({ok:true,platform:'demo'});
+  if(m==='myip')return Promise.resolve({json:JSON.stringify(state==='CONNECTED'?{ip:'219.100.37.12',country_code:current&&current.cc||'JP'}:{ip:'105.155.20.8',country_code:'MA'})});
+  if(m==='connect'){const bad=window.DEMO_FAIL&&window.DEMO_FAIL-->0;setTimeout(()=>onNative({type:'state',state:bad?'ERROR':'CONNECTED',msg:bad?'Serveur injoignable.':undefined}),bad?400:1200);
+    if(!bad){let rx=0;clearInterval(window._dm);window._dm=setInterval(()=>{rx+=420000;onNative({type:'bytes',rx,tx:rx/4})},1000)}return Promise.resolve({})}
+  if(m==='disconnect'){setTimeout(()=>onNative({type:'state',state:'DISCONNECTED'}),300);return Promise.resolve({})}
+  return Promise.resolve({});
+}};
+
+/* ================== Démarrage ================== */
+(async function init(){
+  // pywebview injecte son API un peu après le chargement
+  if(!window.AndroidBridge&&!(window.pywebview&&window.pywebview.api&&window.pywebview.api.call)){await new Promise(r=>{window.addEventListener('pywebviewready',r,{once:true});setTimeout(r,2500)})}
+  await loadSettings();renderMine();
+  $('#optFail').checked=settings.failover!==false;$('#optRec').checked=settings.autoReconnect!==false;
+  $('#optMob').checked=settings.mobile!==false;
+  $('#optMob').onchange=e=>{settings.mobile=e.target.checked;saveSettings();for(const cc in byCountry)byCountry[cc].sort((a,b)=>rank(b)-rank(a));renderList();renderFav();renderQuick()};
+  $('#optFail').onchange=e=>{settings.failover=e.target.checked;saveSettings()};
+  $('#optRec').onchange=e=>{settings.autoReconnect=e.target.checked;saveSettings()};
+  checkEngine(true);myIp();await refresh();
+  try{const s=await bridge('status',{});if(s&&s.state==='CONNECTED'){current={label:s.label||'Connecté',cc:s.cc||''};showDest();setState('CONNECTED')}}catch(e){}
+})();
+</script>
+</body>
+</html>
