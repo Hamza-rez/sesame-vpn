@@ -1,0 +1,31 @@
+name: Copie de la liste des serveurs
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/liste.yml']
+permissions:
+  contents: write
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Télécharger la liste VPN Gate
+        run: |
+          mkdir out && cd out
+          for i in 1 2 3; do
+            curl -sfL --max-time 60 -o servers.csv http://www.vpngate.net/api/iphone/ && grep -q '#HostName' servers.csv && break
+            sleep 20
+          done
+          grep -q '#HostName' servers.csv || { echo "Liste indisponible"; exit 1; }
+          echo "$(grep -c ',' servers.csv) lignes"
+      - name: Publier dans la branche liste
+        run: |
+          cd out
+          git init -q -b liste
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add servers.csv
+          git commit -qm "Liste du $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" liste

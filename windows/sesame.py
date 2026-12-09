@@ -21,9 +21,11 @@ os.makedirs(DATA, exist_ok=True)
 SETTINGS = os.path.join(DATA, "settings.json")
 NO_WIN = 0x08000000  # CREATE_NO_WINDOW
 
-LIST_URLS = [
+LIST_URLS = [  # source directe, puis copies sur GitHub (si l'opérateur bloque vpngate.net)
     "http://www.vpngate.net/api/iphone/",
+    "https://raw.githubusercontent.com/Hamza-rez/sesame-vpn/liste/servers.csv",
     "https://www.vpngate.net/api/iphone/",
+    "https://cdn.jsdelivr.net/gh/Hamza-rez/sesame-vpn@liste/servers.csv",
 ]
 IP_URLS = ["https://ipwho.is/", "http://ip-api.com/json/?fields=query,countryCode,country"]
 
@@ -283,12 +285,12 @@ class Api:
         last = None
         for u in LIST_URLS:
             try:
-                txt = http_get(u, 30)
-                if "*vpn_servers" in txt or "#HostName" in txt:
+                txt = http_get(u, 20)
+                if "#HostName" in txt:
                     return {"csv": txt}
             except Exception as ex:
                 last = ex
-        raise RuntimeError("liste VPN Gate injoignable (%s)" % last)
+        raise RuntimeError("aucune source de serveurs ne répond. Vérifie ta connexion internet.")
 
     def m_myip(self, a):
         for u in IP_URLS:

@@ -130,11 +130,11 @@ public class MainActivity extends Activity {
         switch (m) {
             case "servers": {
                 String txt = null; Exception last = null;
-                for (String u : new String[]{"http://www.vpngate.net/api/iphone/", "https://www.vpngate.net/api/iphone/"}) {
-                    try { txt = get(u, 30000); if (txt.contains("#HostName") || txt.contains("*vpn_servers")) break; }
+                for (String u : new String[]{"http://www.vpngate.net/api/iphone/", "https://raw.githubusercontent.com/Hamza-rez/sesame-vpn/liste/servers.csv", "https://www.vpngate.net/api/iphone/", "https://cdn.jsdelivr.net/gh/Hamza-rez/sesame-vpn@liste/servers.csv"}) {
+                    try { txt = get(u, 20000); if (txt.contains("#HostName")) { Log.i("Sesame", "LISTE depuis " + u); break; } txt = null; }
                     catch (Exception e) { last = e; txt = null; }
                 }
-                if (txt == null) throw new Exception("liste VPN Gate injoignable" + (last != null ? " (" + last.getMessage() + ")" : ""));
+                if (txt == null) throw new Exception("aucune source de serveurs ne répond. Vérifie que tu as internet, puis réessaie.");
                 r.put("csv", txt);
                 break;
             }
