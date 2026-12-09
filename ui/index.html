@@ -18,7 +18,8 @@ body{font-family:"Segoe UI",Roboto,system-ui,sans-serif;color:var(--txt);
              radial-gradient(900px 600px at 110% 10%,#4A1D6E 0%,transparent 55%),
              linear-gradient(160deg,var(--bg1),var(--bg2));
   background-attachment:fixed;overflow:hidden}
-button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;outline:none}
+button:focus-visible{outline:2px solid rgba(34,211,197,.6);outline-offset:2px}
 input{font:inherit;color:var(--txt)}
 .app{display:grid;grid-template-columns:380px 1fr;gap:18px;height:100vh;padding:18px}
 /* ---------- panneau gauche ---------- */
