@@ -491,7 +491,7 @@ function setState(s,msg){
   $('#st').textContent=T[s]||s;
   $('#sub').textContent=msg||(s==='CONNECTED'&&current?current.label:s==='DISCONNECTED'?'Choisis un pays ou appuie sur le bouton':'');
   if(msg)addLog(msg);
-  if(s==='CONNECTED'&&prev!=='CONNECTED'){t0=Date.now();clearInterval(timerH);timerH=setInterval(tick,1000);tick();setTimeout(myIp,1500);toast('Connecté ✓');}
+  if(s==='CONNECTED'&&prev!=='CONNECTED'){t0=Date.now();clearInterval(timerH);timerH=setInterval(tick,1000);tick();setTimeout(myIp,3000);toast('Connecté ✓');}
   if(s!=='CONNECTED'){clearInterval(timerH);$('#timer').textContent='';}
   clearTimeout(window._cto);
   if(s==='CONNECTING'){const tgt=current;window._cto=setTimeout(()=>{if(state==='CONNECTING'&&current===tgt){bridge('disconnect',{}).catch(()=>{});setState('ERROR','Délai dépassé : le serveur ne répond pas.')}},50000)}

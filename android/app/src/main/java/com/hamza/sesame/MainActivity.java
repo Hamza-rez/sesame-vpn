@@ -62,6 +62,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        System.setProperty("http.keepAlive", "false"); // après un changement de pays, ne jamais réutiliser une ancienne connexion
         getWindow().setStatusBarColor(Color.parseColor("#0A1630"));
         getWindow().setNavigationBarColor(Color.parseColor("#120C30"));
         web = new WebView(this);
@@ -424,6 +425,8 @@ public class MainActivity extends Activity {
     private static String get(String u, int timeout) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
         c.setConnectTimeout(timeout); c.setReadTimeout(timeout);
+        c.setUseCaches(false);
+        c.setRequestProperty("Connection", "close");
         c.setRequestProperty("User-Agent", "Mozilla/5.0 SesameVPN");
         try (InputStream in = c.getInputStream()) { return readAll(in); }
         finally { c.disconnect(); }

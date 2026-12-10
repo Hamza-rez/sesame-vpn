@@ -101,7 +101,7 @@ adb logcat -d > res/logcat.txt
 adb logcat -d -s Sesame SesameJS > res/sesame.txt
 echo "===== Journal Sésame ====="; cat res/sesame.txt | tail -60
 if grep -q "FATAL EXCEPTION" res/logcat.txt; then echo "PLANTAGE"; grep -A 30 "FATAL EXCEPTION" res/logcat.txt; exit 1; fi
-grep -q "LISTE " res/sesame.txt || { echo "La liste des serveurs ne s'est pas chargée"; exit 1; }
-grep "LISTE depuis" res/sesame.txt
+grep -q "LISTE " res/sesame.txt res/tmp.txt || { echo "La liste des serveurs ne s'est pas chargée"; exit 1; }
+grep -h "LISTE depuis" res/sesame.txt res/tmp.txt 2>/dev/null | head -2
 if [ "$ENGINE" = 1 ]; then grep -q "ETAT CONNECTED" res/sesame.txt && echo "RÉSULTAT : connexion VPN réussie" || echo "RÉSULTAT : pas de connexion VPN (voir captures)"; fi
 exit 0
