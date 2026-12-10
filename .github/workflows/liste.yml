@@ -4,10 +4,11 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/liste.yml', '.github/scripts/fusion.py']
+    paths: ['.github/workflows/liste.yml', '.github/scripts/verif.py']
 permissions:
   contents: write
 concurrency: liste
+# chaque heure : relevé + vérification réelle de chaque serveur
 jobs:
   copie:
     runs-on: ubuntu-latest
@@ -28,13 +29,14 @@ jobs:
             sleep 25
           done
           ls r*.csv 2>/dev/null && grep -l '#HostName' r*.csv || { echo "Liste indisponible"; exit 1; }
-          python3 ../src/.github/scripts/fusion.py r*.csv
+          sudo apt-get install -y -qq openvpn >/dev/null
+          python3 -u ../src/.github/scripts/verif.py r*.csv 2>&1 | tee rapport.txt; test ${PIPESTATUS[0]} -eq 0
           rm -f r*.csv
       - name: Publier dans la branche liste
         run: |
           cd out
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add servers.csv seen.json
+          git add servers.csv seen.json rapport.txt
           git commit -qm "Liste du $(date -u '+%Y-%m-%d %H:%M') UTC"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:liste
