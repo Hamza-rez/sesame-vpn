@@ -362,13 +362,16 @@ class Api:
             kind = webview.FileDialog.OPEN
         except AttributeError:
             kind = webview.OPEN_DIALOG
-        r = w.create_file_dialog(kind, allow_multiple=False,
+        r = w.create_file_dialog(kind, allow_multiple=True,
                                  file_types=("Configuration OpenVPN (*.ovpn;*.conf)", "Tous les fichiers (*.*)"))
         if not r:
             return {}
-        p = r[0] if isinstance(r, (list, tuple)) else r
-        with open(p, encoding="utf-8", errors="replace") as f:
-            return {"text": f.read(), "name": os.path.basename(p)}
+        paths = list(r) if isinstance(r, (list, tuple)) else [r]
+        files = []
+        for p in paths:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                files.append({"text": f.read(), "name": os.path.basename(p)})
+        return {"files": files}
 
     def m_openUrl(self, a):
         os.startfile(a.get("url", ""))

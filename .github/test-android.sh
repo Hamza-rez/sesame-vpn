@@ -65,6 +65,38 @@ if [ "$ENGINE" = 1 ]; then
   shot 7-deconnecte
 fi
 
+if [ "$ENGINE" = 1 ]; then
+  echo "== 5. Test pays par pays (vraie connexion + IP vérifiée)"
+  adb logcat -d -s SesameJS > res/tmp.txt
+  PAYS=$(grep -o "pays : [A-Z,]*" res/tmp.txt | tail -1 | sed 's/pays : //' | tr ',' ' ')
+  echo "Pays à tester : $PAYS"
+  echo "PAYS | RÉSULTAT | IP VISIBLE | PAYS VISIBLE" > res/pays.txt
+  n=0
+  for cc in $PAYS; do
+    n=$((n+1)); [ $n -gt 14 ] && break
+    adb logcat -c
+    adb shell am start -n com.hamza.sesame/.MainActivity --es cc $cc >/dev/null
+    ok=0
+    for i in $(seq 1 30); do
+      L=$(adb logcat -d -s Sesame SesameJS)
+      if echo "$L" | grep -q "IPTEST CONNECTED"; then ok=1; break; fi
+      if echo "$L" | grep -q "IPTEST absent"; then break; fi
+      sleep 3
+    done
+    L=$(adb logcat -d -s Sesame SesameJS)
+    if [ $ok = 1 ]; then
+      ip=$(echo "$L" | grep -o "IPTEST CONNECTED [^ ]* [^ ]*" | tail -1 | awk '{print $3" | "$4}')
+      echo "$cc | CONNECTÉ | $ip" | tee -a res/pays.txt
+      adb exec-out screencap -p > "res/pays-$cc.png"
+    else
+      why=$(echo "$L" | grep -o "ETAT ERROR[^(]*" | tail -1)
+      echo "$cc | ÉCHEC | ${why:-délai} |" | tee -a res/pays.txt
+    fi
+    adb shell am start -n com.hamza.sesame/.MainActivity --es action stop >/dev/null; sleep 6
+  done
+  echo; cat res/pays.txt
+fi
+
 adb logcat -d > res/logcat.txt
 adb logcat -d -s Sesame SesameJS > res/sesame.txt
 echo "===== Journal Sésame ====="; cat res/sesame.txt | tail -60

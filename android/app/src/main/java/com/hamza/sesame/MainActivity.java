@@ -88,6 +88,23 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
         if (engineInstalled()) bindEngine(null);
+        handleTestIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        handleTestIntent(i);
+    }
+
+    // Test automatique uniquement (version de test) : adb shell am start ... --es cc JP | --es action stop
+    private void handleTestIntent(Intent i) {
+        if (i == null || (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
+        final String cc = i.getStringExtra("cc"), act = i.getStringExtra("action");
+        if (cc != null && cc.matches("[A-Z]{2}"))
+            web.postDelayed(() -> web.evaluateJavascript("window.testConnect&&testConnect('" + cc + "')", null), 1500);
+        if ("stop".equals(act))
+            web.post(() -> web.evaluateJavascript("bridge('disconnect',{});userStopped=true;setState('DISCONNECTED')", null));
     }
 
     @Override
@@ -202,6 +219,7 @@ public class MainActivity extends Activity {
                     Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                     i.addCategory(Intent.CATEGORY_OPENABLE);
                     i.setType("*/*");
+                    i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
                     startActivityForResult(i, REQ_FILE);
                 });
                 return; // réponse envoyée plus tard
@@ -283,13 +301,22 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (req == REQ_FILE) {
             final int id = pendingFileId; pendingFileId = -1;
-            if (res != RESULT_OK || data == null || data.getData() == null) { reply(id, "{}"); return; }
-            final Uri u = data.getData();
+            if (res != RESULT_OK || data == null) { reply(id, "{}"); return; }
+            final List<Uri> uris = new ArrayList<>();
+            if (data.getClipData() != null)
+                for (int k = 0; k < data.getClipData().getItemCount(); k++) uris.add(data.getClipData().getItemAt(k).getUri());
+            else if (data.getData() != null) uris.add(data.getData());
+            if (uris.isEmpty()) { reply(id, "{}"); return; }
             pool.execute(() -> {
                 try {
+                    org.json.JSONArray arr = new org.json.JSONArray();
+                    for (Uri u : uris) {
+                        JSONObject f = new JSONObject();
+                        f.put("text", readUri(u)); f.put("name", fileName(u));
+                        arr.put(f);
+                    }
                     JSONObject r = new JSONObject();
-                    r.put("text", readUri(u));
-                    r.put("name", fileName(u));
+                    r.put("files", arr);
                     reply(id, r.toString());
                 } catch (Exception e) { reply(id, err("Lecture du fichier impossible")); }
             });

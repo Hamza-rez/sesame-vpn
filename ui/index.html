@@ -218,7 +218,13 @@ select option{background:#1B1F45}
     <div class="pane" id="p-mine">
       <div class="card form">
         <div style="font-weight:700">Ajouter un serveur (.ovpn)</div>
-        <div class="meta" style="margin:0">Ton propre serveur, un fichier Proton VPN gratuit, un serveur de ton université… Tout fichier OpenVPN fonctionne.</div>
+        <div class="meta" style="margin:0">Tes serveurs apparaissent ensuite dans la liste des Pays avec 🔑.</div>
+        <details class="note t" style="margin:0"><summary><b>Suisse, Pays-Bas, Pologne, Norvège… gratuits avec Proton VPN</b></summary>
+        <ol style="margin:8px 0 0;padding-left:20px;line-height:1.6">
+        <li>Crée un compte gratuit sur <b>proton.me/vpn</b> (offre Free).</li>
+        <li>Sur <b>account.protonvpn.com</b> → <b>Compte</b> → copie ton <b>identifiant OpenVPN</b> et ton <b>mot de passe OpenVPN</b> (ce ne sont pas ceux de connexion).</li>
+        <li><b>Téléchargements</b> → <b>Fichiers de configuration OpenVPN</b> → plateforme Android, protocole <b>TCP</b> → serveurs <b>gratuits</b> → télécharge ceux de Suisse (CH), Pays-Bas (NL)…</li>
+        <li>Ici : colle l'identifiant et le mot de passe OpenVPN, choisis tous les fichiers, touche <b>Ajouter</b>. Le pays est reconnu tout seul.</li></ol></details>
         <div class="row">
           <label class="field">Nom<input id="mName" placeholder="ex. Mon serveur Madrid"></label>
           <label class="field">Code pays (2 lettres)<input id="mCc" maxlength="2" placeholder="ES"></label>
@@ -228,7 +234,7 @@ select option{background:#1B1F45}
           <label class="field">Mot de passe (si demandé)<input id="mPass" type="password" autocomplete="off"></label>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn" id="mPick">📂 Choisir le fichier .ovpn</button>
+          <button class="btn" id="mPick">📂 Choisir un ou plusieurs .ovpn</button>
           <span class="meta" id="mFile" style="margin:auto 0">Aucun fichier</span>
           <button class="btn pri" id="mAdd" style="margin-left:auto">Ajouter</button>
         </div>
@@ -334,14 +340,22 @@ function parseCsv(csv){
     if(!ln||ln[0]==='*'||ln[0]==='#')continue;
     const c=ln.split(',');if(c.length<15)continue;
     const s={host:c[0],ip:c[1],score:+c[2]||0,ping:+c[3]||0,speed:+c[4]||0,country:c[5],cc:(c[6]||'').toUpperCase(),
-      sessions:+c[7]||0,uptime:+c[8]||0,log:c[11],op:c[12],b64:c[c.length-1]};
+      sessions:+c[7]||0,uptime:+c[8]||0,log:c[11],op:c[12],b64:c[c.length-1],user:'vpn',pass:'vpn'};
+    if((c[13]||'').startsWith('SESAME_AUTH=')){try{const up=atob(c[13].slice(12));const k=up.indexOf(':');s.user=up.slice(0,k);s.pass=up.slice(k+1)}catch(e){}}
     if(!s.b64||!s.cc||ips.has(s.ip))continue;ips.add(s.ip);
     try{s.cfg=b64utf8(s.b64);s.proto=proto(s.cfg)}catch(e){continue}
     servers.push(s);(byCountry[s.cc]=byCountry[s.cc]||[]).push(s);
   }
+  injectMine();
   for(const cc in byCountry) byCountry[cc].sort((a,b)=>rank(b)-rank(a));
 }
-function rank(s){ // ping bas + débit + score ; en mode 4G, TCP 443 passe devant
+function injectMine(){
+  for(const cc in byCountry){byCountry[cc]=byCountry[cc].filter(s=>s.mine==null);if(!byCountry[cc].length)delete byCountry[cc]}
+  settings.mine.forEach((m,i)=>{const cc=(m.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;
+    (byCountry[cc]=byCountry[cc]||[]).unshift({host:m.name,ip:'mine'+i,cc,country:cname(cc),ping:0,speed:0,score:0,sessions:0,op:'Mon serveur',proto:proto(m.cfg)||'OpenVPN',cfg:m.cfg,user:m.user,pass:m.pass,mine:i})});
+}
+function rank(s){
+  if(s.mine!=null)return 1e6; // ping bas + débit + score ; en mode 4G, TCP 443 passe devant
   const p=s.ping>0?s.ping:400; const tcp=/TCP 443/.test(s.proto)?(settings.mobile!==false?1000:3):0;
   const officiel=/^public-vpn-/.test(s.host)?60:0; // serveurs de l'université de Tsukuba : les plus fiables
   const seul=(byCountry[s.cc]||[]).length<2?-25:0;  // un pays à un seul serveur n'a pas de solution de repli
@@ -352,8 +366,8 @@ function countryRows(ccs){
     const arr=byCountry[cc];const b=arr[0];const fav=settings.fav.includes(cc);
     const srv=arr.slice(0,12).map((s,i)=>`
       <div class="srv">
-        <div><div class="h">${esc(s.host)}</div><div class="m">${esc(s.proto)} · ${s.sessions} connectés<span class="hidem"> · ${esc(s.op||'').slice(0,28)}</span></div></div>
-        <span class="pill ${s.ping&&s.ping<100?'g':s.ping<250?'y':'r'}">${s.ping?s.ping+' ms':'? ms'}</span>
+        <div><div class="h">${esc(s.host)}</div><div class="m">${s.mine!=null?'🔑 Mon serveur · '+esc(s.proto):esc(s.proto)+' · '+s.sessions+' connectés'}<span class="hidem">${s.mine!=null?'':' · '+esc(s.op||'').slice(0,28)}</span></div></div>
+        <span class="pill ${s.mine!=null?'g':s.ping&&s.ping<100?'g':s.ping<250?'y':'r'}">${s.mine!=null?'perso':s.ping?s.ping+' ms':'? ms'}</span>
         <span class="pill hidem">${mbps(s.speed)} Mb/s</span>
         <button class="go" data-cc="${cc}" data-i="${i}">Connecter</button>
       </div>`).join('');
@@ -361,7 +375,7 @@ function countryRows(ccs){
       <div class="crow" data-toggle="${cc}">
         ${flag(cc)}
         <div class="grow"><div class="cname">${esc(cname(cc,b.country))}</div>
-          <div class="cinfo">${arr.length} serveur${arr.length>1?'s':''} · meilleur : ${b.ping?b.ping+' ms':'—'} · ${mbps(b.speed)} Mb/s</div></div>
+          <div class="cinfo">${arr.length} serveur${arr.length>1?'s':''}${arr.some(x=>x.mine!=null)?' · 🔑 dont '+arr.filter(x=>x.mine!=null).length+' à toi':' · vérifiés · meilleur : '+(b.ping?b.ping+' ms':'—')}</div></div>
         ${bars(quality(b))}
         <button class="star ${fav?'on':''}" data-star="${cc}" title="Favori">★</button>
         <button class="go" data-cc="${cc}" data-i="0">Connecter</button>
@@ -437,8 +451,9 @@ async function connectTo(target){
   catch(e){setState('ERROR',e.message)}
 }
 function connectCountry(cc,i,attempt,auto){i=i||0;const s=byCountry[cc]&&byCountry[cc][i];if(!s)return toast('Serveur indisponible, actualise la liste.');
+  if(s.mine!=null)return connectMine(s.mine);
   settings.last={cc,host:s.host};saveSettings();
-  connectTo({label:cname(cc,s.country)+' · '+s.host,cc,cfg:patchVpnGate(s.cfg),user:'vpn',pass:'vpn',server:s,country:cc,index:i,attempt:attempt||1,auto:!!auto,tried:(current&&auto&&current.tried)||[]});}
+  connectTo({label:cname(cc,s.country)+' · '+s.host,cc,cfg:patchVpnGate(s.cfg),user:s.user,pass:s.pass,server:s,country:cc,index:i,attempt:attempt||1,auto:!!auto,tried:(current&&auto&&current.tried)||[]});}
 /* Bascule automatique : si un serveur gratuit échoue, on essaie le suivant du même pays */
 function onFailure(wasConnected){
   const c=current;if(!c||userStopped)return false;
@@ -489,6 +504,11 @@ function tick(){const d=Math.floor((Date.now()-t0)/1000);const h=String(Math.flo
 async function myIp(){
   $('#ip').textContent='…';$('#ipc').textContent='…';
   try{const r=await bridge('myip',{});const j=JSON.parse(r.json||'{}');
+    console.log('IPTEST '+state+' '+(j.ip||'?')+' '+(j.country_code||'?')+' attendu='+(current&&current.cc||'-'));
+    if(state==='CONNECTED'&&current&&current.cc&&j.country_code&&j.country_code==='MA'&&current.cc!=='MA'){
+      toast('Attention : ton IP est encore marocaine. Le trafic ne passe pas par le VPN. Reconnexion…',6000);addLog('⚠ IP encore au Maroc après connexion');
+      if(!window._ipRetry){window._ipRetry=1;setTimeout(()=>{if(current&&current.country!=null)connectCountry(current.country,(current.index||0)+1,1,current.auto)},1500)}}
+    else if(state==='CONNECTED')window._ipRetry=0;
     $('#ip').textContent=j.ip||'—';$('#ipc').innerHTML=j.country_code?`${flag(j.country_code)} ${esc(cname(j.country_code,j.country))}`:'—';
   }catch(e){$('#ip').textContent='—';$('#ipc').textContent='—'}
 }
@@ -521,6 +541,8 @@ function showEngineModal(r){
 }
 function closeOv(){$('#ov').classList.remove('on')}
 
+window.testConnect=async function(cc){for(let i=0;i<60&&!byCountry[cc];i++)await wait(500);
+  if(!byCountry[cc]){console.log('IPTEST absent '+cc);return}current=null;connectCountry(cc,0,1,false)};
 /* ================== Évènements ================== */
 document.addEventListener('click',e=>{
   const go=e.target.closest('[data-cc]');if(go){e.stopPropagation();connectCountry(go.dataset.cc,+go.dataset.i||0);return}
@@ -529,7 +551,7 @@ document.addEventListener('click',e=>{
   const tg=e.target.closest('[data-toggle]');if(tg){tg.parentElement.classList.toggle('open');return}
   const mi=e.target.closest('[data-mine]');if(mi){connectMine(+mi.dataset.mine);return}
   const wt=e.target.closest('[data-watch]');if(wt){watchCc(wt.dataset.watch);return}
-  const dl=e.target.closest('[data-del]');if(dl){settings.mine.splice(+dl.dataset.del,1);saveSettings();renderMine();return}
+  const dl=e.target.closest('[data-del]');if(dl){settings.mine.splice(+dl.dataset.del,1);saveSettings();injectMine();renderMine();renderList();renderQuick();return}
   const tb=e.target.closest('.tab');if(tb){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tb));
     document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+tb.dataset.p));}
 });
@@ -541,12 +563,24 @@ $('#changeBtn').onclick=()=>document.querySelector('.tab[data-p="pays"]').click(
 $('#q').oninput=renderList;$('#sort').onchange=renderList;$('#refresh').onclick=refresh;
 $('#clearLog').onclick=()=>$('#log').textContent='';
 let picked=null;
-$('#mPick').onclick=async()=>{try{const r=await bridge('pickFile',{});if(r&&r.text){picked=r.text;$('#mFile').textContent=r.name||'Fichier chargé';if(!$('#mName').value)$('#mName').value=(r.name||'').replace(/\.ovpn$/i,'');}}catch(e){toast(e.message)}};
+function guessCc(name){name=(name||'').toLowerCase();const m=name.match(/(?:^|[^a-z])([a-z]{2})(?:[-_#.\s]|\d|free)/g)||[];
+  for(const x of m){const k=x.replace(/[^a-z]/g,'').slice(0,2).toUpperCase().replace('UK','GB');if(FR[k])return k}return ''}
+$('#mPick').onclick=async()=>{try{const r=await bridge('pickFile',{});
+  const files=(r&&r.files)||(r&&r.text?[{text:r.text,name:r.name}]:[]);
+  picked=files.filter(f=>/^\s*remote\s+/m.test(f.text||''));
+  if(!picked.length){picked=null;if(files.length)toast('Aucun fichier OpenVPN valide.');return}
+  $('#mFile').textContent=picked.length>1?picked.length+' fichiers chargés':picked[0].name;
+  if(picked.length===1&&!$('#mName').value)$('#mName').value=(picked[0].name||'').replace(/\.(ovpn|conf)$/i,'');
+  if(picked.length===1&&!$('#mCc').value)$('#mCc').value=guessCc(picked[0].name);
+}catch(e){toast(e.message)}};
 $('#mAdd').onclick=()=>{
-  if(!picked)return toast('Choisis d\'abord un fichier .ovpn');
-  if(!/^\s*remote\s+/m.test(picked))return toast('Ce fichier ne ressemble pas à une configuration OpenVPN.');
-  settings.mine.push({name:$('#mName').value||'Mon serveur',cc:($('#mCc').value||'').toUpperCase(),user:$('#mUser').value,pass:$('#mPass').value,cfg:picked});
-  saveSettings();renderMine();picked=null;$('#mFile').textContent='Aucun fichier';['#mName','#mCc','#mUser','#mPass'].forEach(s=>$(s).value='');toast('Serveur ajouté ✓');
+  if(!picked)return toast('Choisis d\'abord un ou plusieurs fichiers .ovpn');
+  const one=picked.length===1;let n=0,nocc=0;
+  for(const f of picked){const cc=((one&&$('#mCc').value)||guessCc(f.name)||'').toUpperCase();if(!cc)nocc++;
+    settings.mine.push({name:(one&&$('#mName').value)||(cc?cname(cc)+' · ':'')+(f.name||'serveur').replace(/\.(ovpn|conf)$/i,''),cc,user:$('#mUser').value,pass:$('#mPass').value,cfg:f.text});n++}
+  saveSettings();injectMine();for(const cc in byCountry)byCountry[cc].sort((a,b)=>rank(b)-rank(a));renderMine();renderList();renderQuick();
+  picked=null;$('#mFile').textContent='Aucun fichier';['#mName','#mCc','#mUser','#mPass'].forEach(s=>$(s).value='');
+  toast(n+' serveur'+(n>1?'s':'')+' ajouté'+(n>1?'s':'')+' ✓'+(nocc?' ('+nocc+' sans pays : indique le code pays)':''),5000);
 };
 
 /* ================== Mode démo (navigateur, pour l'aperçu) ================== */
