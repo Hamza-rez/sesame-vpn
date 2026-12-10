@@ -1,0 +1,7 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-10 09:37:48.805  5433  5433 I SesameJS: IPTEST DISCONNECTED 3.42.157.146 US attendu=- (510)
+12-10 09:37:54.996  5433  5433 I SesameJS: LISTE 293 serveurs, 17 pays : JP,KR,HR,TH,RU,SA,NZ,CA,VN,AU,EC,CR,MX,HU,ID,RO,US (333)
+12-10 09:38:52.857  5433  5433 I SesameJS: IPTEST CONNECTED 221.71.170.232 JP attendu=JP (510)
+12-10 09:39:05.145  5433  5433 I SesameJS: IPTEST DISCONNECTED 3.42.157.146 US attendu=JP (510)

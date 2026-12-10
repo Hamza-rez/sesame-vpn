@@ -1,0 +1,270 @@
+--------- beginning of main
+12-10 09:43:49.421   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+--------- beginning of system
+12-10 09:43:50.893   500  2071 I ActivityManager: Killing 6041:com.android.vpndialogs/u0a86 (adj 985): empty #17
+12-10 09:43:50.583   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 5 lines
+12-10 09:43:50.823   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:50.899   287   287 I Zygote  : Process 6041 exited due to signal 9 (Killed)
+12-10 09:43:50.899   500   534 W ActivityManager: setHasOverlayUi called on unknown pid: 6041
+12-10 09:43:50.905   500   542 I libprocessgroup: Successfully killed process cgroup uid 10086 pid 6041 in 10ms
+12-10 09:43:51.042   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:51.972   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 4 lines
+12-10 09:43:52.185   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:52.376   419   419 I perfetto: probes_producer.cc:329  Producer stop (id=31)
+12-10 09:43:52.376   427   427 I perfetto: ng_service_impl.cc:1948 Tracing session 31 ended, total sessions:0
+12-10 09:43:52.377   419   419 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+--------- beginning of kernel
+12-10 09:43:52.714     0     0 W perfetto: disabled ftrace
+12-10 09:43:52.401   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:53.092   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 3 lines
+12-10 09:43:53.333   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:53.399   500   534 D EventSequenceValidator: Transition from INTENT_FAILED to INTENT_STARTED
+12-10 09:43:53.400   500  1846 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.hamza.sesame/.MainActivity (has extras)} from uid 0
+12-10 09:43:53.401   427   427 I perfetto: ing_service_impl.cc:758 Configured tracing session 32, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-10 09:43:53.401   419   419 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=32)
+12-10 09:43:53.404  7498  7500 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-10 09:43:53.404   500   534 D EventSequenceValidator: Transition from INTENT_STARTED to INTENT_FAILED
+12-10 09:43:53.753     0     0 D logd    : logdr: UID=0 GID=0 PID=7506 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-10 09:43:53.418   419   419 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-10 09:43:53.755     0     0 W perfetto: enabled ftrace
+12-10 09:43:53.573   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:54.502   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 4 lines
+12-10 09:43:54.743   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:54.908  5433  5580 I Sesame  : ETAT CONNECTING : Connexion à Hongrie · vpn168987812…
+12-10 09:43:54.909  5433  5451 I Sesame  : OPENVPN NOPROCESS · No process running.
+12-10 09:43:54.933   500  1846 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:54.934  5433  5451 I Sesame  : OPENVPN VPN_GENERATE_CONFIG
+12-10 09:43:54.934  5433  5451 I Sesame  : ETAT CONNECTING
+12-10 09:43:54.936   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:54.936   500  1963 W ShortcutService: reportShortcutUsed: package de.blinkt.openvpn doesn't have shortcut e1df798e-4c33-438a-8732-d6d3db6cba91
+12-10 09:43:54.943  5530  7510 I OpenVPN : Starting openvpn
+12-10 09:43:54.945  7511  7511 W linker  : Warning: "/data/app/~~9-2b_845BCyiTzyFFO43PA==/de.blinkt.openvpn-yD154SGgKqsXEmnzND2iPg==/lib/x86_64/libovpnexec.so" is not a directory (ignoring)
+12-10 09:43:54.984   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:55.134   500   500 D NotificationService: 0|de.blinkt.openvpn|1623130911|null|10168: granting content://settings/system/notification_sound
+12-10 09:43:55.134   500   500 I chatty  : uid=1000(system) Binder:500_3 identical 2 lines
+12-10 09:43:55.134   500   500 D NotificationService: 0|de.blinkt.openvpn|1623130911|null|10168: granting content://settings/system/notification_sound
+12-10 09:43:55.134   500   500 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-10 09:43:55.138   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:55.139   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:55.141   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:55.141   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:55.222   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:55.702   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 2 lines
+12-10 09:43:55.942   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:55.971  5433  5451 I Sesame  : OPENVPN TCP_CONNECT · ,,,,,
+12-10 09:43:55.972  5433  5451 I Sesame  : ETAT CONNECTING
+12-10 09:43:55.973   500  1963 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:55.974   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:56.176   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:56.176   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:56.181   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:56.201  5433  5451 I Sesame  : OPENVPN WAIT · ,,,,,
+12-10 09:43:56.201  5433  5451 I Sesame  : ETAT CONNECTING
+12-10 09:43:56.204   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:56.204   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:56.205   500  1963 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:56.206   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:56.411   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:56.411   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:56.421   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:56.431   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:56.431   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:56.776     0     0 D logd    : logdr: UID=0 GID=0 PID=7512 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-10 09:43:56.661   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:56.901   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:57.096  5433  5451 I Sesame  : OPENVPN AUTH · ,,,,,
+12-10 09:43:57.096  5433  5451 I Sesame  : ETAT CONNECTING
+12-10 09:43:57.097   500   831 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:57.098   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:57.137   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:57.303   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:57.303   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:57.314   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:57.314   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:57.377   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:58.082   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 3 lines
+12-10 09:43:58.322   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:58.402   419   419 I perfetto: probes_producer.cc:329  Producer stop (id=32)
+12-10 09:43:58.404   419   419 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-10 09:43:58.740     0     0 W perfetto: disabled ftrace
+12-10 09:43:58.405   427   427 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-10 09:43:58.405   427   427 I perfetto: ng_service_impl.cc:1948 Tracing session 32 ended, total sessions:0
+12-10 09:43:58.561   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:58.600  5433  5451 I Sesame  : OPENVPN GET_CONFIG · ,,,,,
+12-10 09:43:58.600  5433  5451 I Sesame  : ETAT CONNECTING
+12-10 09:43:58.602   500  1963 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:58.603   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:58.801   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:58.807   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:58.807   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:58.817   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:58.817   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:59.021   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:59.073  5433  5451 I Sesame  : OPENVPN ASSIGN_IP · ,10.211.1.201,,,,
+12-10 09:43:59.073  5433  5451 I Sesame  : ETAT CONNECTING
+12-10 09:43:59.074   500  1963 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:59.075   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:43:59.081   500  1846 D VpnJni  : Address added on tun0: 10.211.1.201/30
+12-10 09:43:59.085   500  1846 D Vpn     : setting state=CONNECTING, reason=establish
+12-10 09:43:59.086   500  1846 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{ ni{[type: VPN[], state: CONNECTING/CONNECTING, reason: (unspecified), extra: (none), failover: false, available: false, roaming: false]}  network{116}  nethandle{501621903373}  lp{{InterfaceName: tun0 LinkAddresses: [ 10.211.1.201/30 ] DnsAddresses: [ /10.211.254.254,/8.8.8.8 ] Domains:  MTU: 1500 Routes: [ 0.0.0.0/5 -> 0.0.0.0 tun0 mtu 0,8.0.0.0/7 -> 0.0.0.0 tun0 mtu 0,10.0.0.0/23 -> 0.0.0.0 tun0 mtu 0,10.0.3.0/24 -> 0.0.0.0 tun0 mtu 0,10.0.4.0/22 -> 0.0.0.0 tun0 mtu 0,10.0.8.0/21 -> 0.0.0.0 tun0 mtu 0,10.0.16.0/20 -> 0.0.0.0 tun0 mtu 0,10.0.32.0/19 -> 0.0.0.0 tun0 mtu 0,10.0.64.0/18 -> 0.0.0.0 tun0 mtu 0,10.0.128.0/17 -> 0.0.0.0 tun0 mtu 0,10.1.0.0/16 -> 0.0.0.0 tun0 mtu 0,10.2.0.0/15 -> 0.0.0.0 tun0 mtu 0,10.4.0.0/14 -> 0.0.0.0 tun0 mtu 0,10.8.0.0/13 -> 0.0.0.0 tun0 mtu 0,10.16.0.0/12 -> 0.0.0.0 tun0 mtu 0,10.32.0.0/11 -> 0.0.0.0 tun0 mtu 0,10.64.0.0/10 -> 0.0.0.0 tun0 mtu 0,10.128.0.0/9 -> 0.0.0.0 tun0 mtu 0,11.0.0.0/8 -> 0.0.0.0 tun0 mtu 0,12.0.0.0/6 -> 0.0.0.0 tun0 mtu 0,16.0.0.0/4 -> 0.0.0.0 tun0 mtu 0,32.0.0.0/3 -> 0.0.0.0 tun0 mtu 0,64.0.0.0/2 -> 0.0.0.0 tun0 mtu 0,128.0.0.0/1 -> 0.0.0.0 tun0 mtu 0,::/0 unreachable mtu 0,10.211.1.200/30 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=37000Kbps LinkDnBandwidth>=37000Kbps Uids: <{0-99999}> OwnerUid: 10168 RequestorUid: -1 RequestorPackageName: null]}  Score{101}  everValidated{false}  lastValidated{false}  created{false} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+12-10 09:43:59.086   500  1846 D Vpn     : setting state=CONNECTED, reason=agentConnect
+12-10 09:43:59.086   500  1846 I Vpn     : Established by de.blinkt.openvpn on tun0
+12-10 09:43:59.088  5433  5451 I Sesame  : OPENVPN CONNECTED · SUCCESS,10.211.1.201,145.236.49.90,1640,10.0.2.16,60292
+12-10 09:43:59.088  5433  5451 I Sesame  : ETAT CONNECTED
+12-10 09:43:59.089   500  1846 W NotificationService: notification 0|de.blinkt.openvpn|1346787898|null|10168 added an invalid shortcut
+12-10 09:43:59.091   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1346787898|null|10168 added an invalid shortcut
+12-10 09:43:59.094   500   652 D ConnectivityService: [116 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+12-10 09:43:59.095   500   652 D ConnectivityService: [116 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-10 09:43:59.095   500   652 W DnsManager: updatePrivateDns(116, PrivateDnsConfig{true:/[]})
+12-10 09:43:59.095   500   652 D ConnectivityService: Setting DNS servers for network 116 to [/10.211.254.254, /8.8.8.8]
+12-10 09:43:59.095   500   652 D DnsManager: sendDnsConfigurationForNetwork(116, [10.211.254.254, 8.8.8.8], [], 1800, 25, 8, 64, 0, 0, , [10.211.254.254, 8.8.8.8])
+12-10 09:43:59.096   500   652 D ConnectivityService: Adding iface tun0 to network 116
+12-10 09:43:59.100   500   652 D ConnectivityService: Setting DNS servers for network 116 to [/10.211.254.254, /8.8.8.8]
+12-10 09:43:59.100   500   652 D DnsManager: sendDnsConfigurationForNetwork(116, [10.211.254.254, 8.8.8.8], [], 1800, 25, 8, 64, 0, 0, , [10.211.254.254, 8.8.8.8])
+12-10 09:43:59.102   284  7518 W resolv  : Validating DnsTlsServer on netId 116
+12-10 09:43:59.103   284  7517 W resolv  : Validating DnsTlsServer on netId 116
+12-10 09:43:59.122   500   652 D ConnectivityService: NetReassign [39 : 101 → 116, 15 : 101 → 116, 10 : 101 → 116, 25 : 101 → 116, 28 : 101 → 116, 14 : 101 → 116, 24 : 101 → 116, 9 : 101 → 116]
+12-10 09:43:59.124   500   978 D NetworkTimeUpdateService: New default network 116; checking time.
+12-10 09:43:59.133  2326  2483 I CarrierServices: [49] dji.a: FiST: Wifi connectivity status true
+12-10 09:43:59.134  2326  2954 I CarrierServices: [78] drv.a: (PEv2-SM): DisabledState: event Connectivity event
+12-10 09:43:59.137  2326  2483 I CarrierServices: [49] djm.d: Connected state: [1], networkType: [WIFI]
+12-10 09:43:59.138  2326  2483 I CarrierServices: [49] dji.a: FiST: Wifi connectivity status true
+12-10 09:43:59.138  2326  2954 I CarrierServices: [78] drv.a: (PEv2-SM): DisabledState: event Connectivity event
+12-10 09:43:59.141  2326  2483 I CarrierServices: [49] djm.d: Connected state: [1], networkType: [WIFI]
+12-10 09:43:59.149   981  7516 D NetworkMonitor/116: Network would not satisfy default request, resolving private DNS
+12-10 09:43:59.149   500   652 D ConnectivityService: Sending CONNECTED broadcast for type 17 [116 WIFI|VPN] isDefaultNetwork=false
+12-10 09:43:59.151  1358  1358 I DeviceStatusMonitor: DeviceStatusMonitor$1.onReceive():51 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+12-10 09:43:59.156  1358  1358 I DeviceStatusMonitor: DeviceStatusMonitor.notifyIfNetworkChanged():148 notifyIfNetworkChanged: newState = NON_METERED, airplaneModeOn = false, notifyAnyway = false
+12-10 09:43:59.168   500   652 D ConnectivityService: [116 WIFI|VPN] validation passed
+12-10 09:43:59.187  2326  2483 I CarrierServices: [49] dji.a: FiST: Wifi connectivity status true
+12-10 09:43:59.189  2326  2954 I CarrierServices: [78] drv.a: (PEv2-SM): DisabledState: event Connectivity event
+12-10 09:43:59.189  2326  2483 I CarrierServices: [49] djm.d: Connected state: [1], networkType: [WIFI]
+12-10 09:43:59.197   500   652 D ConnectivityService: Setting DNS servers for network 116 to [/10.211.254.254, /8.8.8.8]
+12-10 09:43:59.197   500   652 D DnsManager: sendDnsConfigurationForNetwork(116, [10.211.254.254, 8.8.8.8], [], 1800, 25, 8, 64, 0, 0, , [10.211.254.254, 8.8.8.8])
+12-10 09:43:59.198   500   531 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=116, capabilities=[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=37000Kbps LinkDnBandwidth>=37000Kbps Uids: <{0-99999}> AdministratorUids: [] RequestorUid: -1 RequestorPackageName: null], apn: null, availableNetworkCount: 3
+12-10 09:43:59.261   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:59.281   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:59.282   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:59.290   500   500 D NotificationService: 0|de.blinkt.openvpn|1346787898|null|10168: granting content://settings/system/notification_sound
+12-10 09:43:59.291   500   500 I chatty  : uid=1000(system) Binder:500_3 identical 2 lines
+12-10 09:43:59.291   500   500 D NotificationService: 0|de.blinkt.openvpn|1346787898|null|10168: granting content://settings/system/notification_sound
+12-10 09:43:59.291   500   500 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-10 09:43:59.299   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:59.300   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:43:59.317   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:43:59.317   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:43:59.319   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:43:59.319   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:43:59.802     0     0 D logd    : logdr: UID=0 GID=0 PID=7519 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-10 09:43:59.501   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:43:59.709   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 1 line
+12-10 09:43:59.942   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:00.001   718   718 D KeyguardClockSwitch: Updating clock: 944
+12-10 09:44:00.122   500  2071 W NotificationService: notification 0|de.blinkt.openvpn|1346787898|null|10168 added an invalid shortcut
+12-10 09:44:00.123   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1346787898|null|10168 added an invalid shortcut
+12-10 09:44:00.182   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:00.325   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:00.326   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:00.346   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:00.346   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:00.409   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:00.504   284  7517 W resolv  : Validation success
+12-10 09:44:00.622   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:02.123   500  2071 W NotificationService: notification 0|de.blinkt.openvpn|1346787898|null|10168 added an invalid shortcut
+12-10 09:44:02.124   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1346787898|null|10168 added an invalid shortcut
+12-10 09:44:01.952   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 6 lines
+12-10 09:44:02.178   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:02.326   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:02.327   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:02.348   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:02.348   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:02.410   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:02.821     0     0 D logd    : logdr: UID=0 GID=0 PID=7526 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-10 09:44:03.129   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 3 lines
+12-10 09:44:03.337   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:03.494  1226  7524 I NetworkManagementSocketTagger: tagSocketFd(-1, 805307399, -1) failed with errno-9
+12-10 09:44:03.577   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:04.160     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-10 09:44:04.014   500  1846 W NotificationService: notification 0|de.blinkt.openvpn|1346787898|null|10168 added an invalid shortcut
+12-10 09:44:04.015   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1346787898|null|10168 added an invalid shortcut
+12-10 09:44:03.812   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 1 line
+12-10 09:44:04.052   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:04.217   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:04.217   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:04.229   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:04.229   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1346787898|null|10168
+12-10 09:44:04.292   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:04.506  5433  5433 I SesameJS: IPTEST CONNECTED 145.236.49.90 HU attendu=HU (510)
+12-10 09:44:04.533   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:04.564  1226  7531 E WakeLock: GCM_CONN_ALARM release without a matched acquire!
+12-10 09:44:04.762   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:05.842     0     0 D logd    : logdr: UID=0 GID=0 PID=7534 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-10 09:44:05.854     0     0 D logd    : logdr: UID=0 GID=0 PID=7537 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-10 09:44:05.212   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 2 lines
+12-10 09:44:05.452   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:05.562   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-10 09:44:05.562  7542  7542 I Gralloc4: mapper 4.x is not supported
+12-10 09:44:05.565  7542  7542 D HostConnection: createUnique: call
+12-10 09:44:05.567  7542  7542 D HostConnection: HostConnection::get() New Host Connection established 0x79b6bdfcc190, tid 7542
+12-10 09:44:05.583  7542  7542 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-10 09:44:05.642   500   534 D EventSequenceValidator: Transition from INTENT_FAILED to INTENT_STARTED
+12-10 09:44:05.643   500  1630 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.hamza.sesame/.MainActivity (has extras)} from uid 0
+12-10 09:44:05.646   500   534 D EventSequenceValidator: Transition from INTENT_STARTED to INTENT_FAILED
+12-10 09:44:05.649   427   427 I perfetto: ing_service_impl.cc:758 Configured tracing session 33, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-10 09:44:05.649   419   419 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=33)
+12-10 09:44:05.649  5433  5580 I Sesame  : ETAT DISCONNECTED
+12-10 09:44:05.656   419   419 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-10 09:44:05.991     0     0 W perfetto: enabled ftrace
+12-10 09:44:05.659   284  7518 W resolv  : SSL_connect ssl error =5, mark 0xf0074: Software caused connection abort
+12-10 09:44:05.659   284  7518 W resolv  : Validation failed
+12-10 09:44:05.659  1226  7531 V NativeCrypto: Read error: ssl=0x78635286eb98: I/O error during system call, Software caused connection abort
+12-10 09:44:05.660  1226  7531 V NativeCrypto: SSL shutdown failed: ssl=0x78635286eb98: I/O error during system call, Broken pipe
+12-10 09:44:05.660  1226  7531 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-10 09:44:05.661  1226  7531 W WakeLock: GCM_HB_ALARM counter does not exist
+12-10 09:44:05.663   500   531 D Vpn     : setting state=DISCONNECTED, reason=agentDisconnect
+12-10 09:44:05.652   500   500 W android.fg: type=1400 audit(0.0:78): avc: denied { sys_module } for capability=16 scontext=u:r:system_server:s0 tcontext=u:r:system_server:s0 tclass=capability permissive=0
+12-10 09:44:05.663   500   652 D ConnectivityService: [116 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTED to DISCONNECTED
+12-10 09:44:05.666   500   652 D ConnectivityService: [116 WIFI|VPN] disconnected, was satisfying 15
+12-10 09:44:05.678  5530  7510 I OpenVPN : OpenVPN process exited
+12-10 09:44:05.678  5433  5451 I Sesame  : OPENVPN NOPROCESS · No process running.
+12-10 09:44:05.678  5433  5451 I Sesame  : ETAT DISCONNECTED
+12-10 09:44:05.692   500  1213 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:44:05.693   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:05.694   500   540 W NotificationService: notification 0|de.blinkt.openvpn|1623130911|null|10168 added an invalid shortcut
+12-10 09:44:05.695   500   652 D ConnectivityService: Sending DISCONNECTED broadcast for type 17 [116 WIFI|VPN] isDefaultNetwork=false
+12-10 09:44:05.701   500   531 I GnssNetworkConnectivityHandler: Network connection lost. Available networks count: 2
+12-10 09:44:05.705   500   531 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=false, network=116, capabilities=[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=37000Kbps LinkDnBandwidth>=37000Kbps Uids: <{0-99999}> AdministratorUids: [] RequestorUid: -1 RequestorPackageName: null], apn: null, availableNetworkCount: 2
+12-10 09:44:05.708  1358  1358 I DeviceStatusMonitor: DeviceStatusMonitor$1.onReceive():51 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+12-10 09:44:05.711  1358  1358 I DeviceStatusMonitor: DeviceStatusMonitor.notifyIfNetworkChanged():148 notifyIfNetworkChanged: newState = NON_METERED, airplaneModeOn = false, notifyAnyway = false
+12-10 09:44:05.712  2326  2483 I CarrierServices: [49] dji.a: FiST: Wifi connectivity status true
+12-10 09:44:05.713  2326  2954 I CarrierServices: [78] drv.a: (PEv2-SM): DisabledState: event Connectivity event
+12-10 09:44:05.715  2326  2483 I CarrierServices: [49] djm.d: Connected state: [1], networkType: [WIFI]
+12-10 09:44:05.721   500   652 D ConnectivityService: NetReassign [39 : null → 101, 15 : null → 101, 10 : null → 101, 25 : null → 101, 28 : null → 101, 14 : null → 101, 24 : null → 101, 9 : null → 101]
+12-10 09:44:05.721  5530  7510 I OpenVPN : Exiting
+12-10 09:44:05.724   500   978 D NetworkTimeUpdateService: New default network 101; checking time.
+12-10 09:44:05.733   500   652 D ProxyTracker: sending Proxy Broadcast for [] 0 xl=
+12-10 09:44:05.736   500   652 D VPN     : NetworkAgent: NetworkAgent channel lost
+12-10 09:44:05.738  2326  2483 I CarrierServices: [49] dji.a: FiST: Wifi connectivity status true
+12-10 09:44:05.739  2326  2954 I CarrierServices: [78] drv.a: (PEv2-SM): DisabledState: event Connectivity event
+12-10 09:44:05.739  2326  2483 I CarrierServices: [49] djm.d: Connected state: [1], networkType: [WIFI]
+12-10 09:44:05.741  2326  2483 I CarrierServices: [49] dji.a: FiST: Wifi connectivity status true
+12-10 09:44:05.742  2326  2954 I CarrierServices: [78] drv.a: (PEv2-SM): DisabledState: event Connectivity event
+12-10 09:44:05.742  2326  2483 I CarrierServices: [49] djm.d: Connected state: [1], networkType: [WIFI]
+12-10 09:44:05.868  5433  5433 I SesameJS: IPTEST DISCONNECTED 3.42.157.146 US attendu=HU (510)
+12-10 09:44:05.893   500   500 D NotificationService: 0|de.blinkt.openvpn|1623130911|null|10168: granting content://settings/system/notification_sound
+12-10 09:44:05.893   500   500 I chatty  : uid=1000(system) Binder:500_3 identical 2 lines
+12-10 09:44:05.893   500   500 D NotificationService: 0|de.blinkt.openvpn|1623130911|null|10168: granting content://settings/system/notification_sound
+12-10 09:44:05.894   500   500 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-10 09:44:05.901   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:44:05.902   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:44:05.904   718   718 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:44:05.904   718   718 D InterruptionStateProvider: No heads up: unimportant notification: 0|de.blinkt.openvpn|1623130911|null|10168
+12-10 09:44:05.932   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:10.332   161   161 I chatty  : uid=1000(system) /system/bin/servicemanager identical 19 lines
+12-10 09:44:10.549   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
+12-10 09:44:10.649   419   419 I perfetto: probes_producer.cc:329  Producer stop (id=33)
+12-10 09:44:10.649   427   427 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-10 09:44:10.649   427   427 I perfetto: ng_service_impl.cc:1948 Tracing session 33 ended, total sessions:0
+12-10 09:44:10.651   419   419 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-10 09:44:10.987     0     0 W perfetto: disabled ftrace
+12-10 09:44:10.789   161   161 E SELinux : avc:  denied  { find } for pid=731 uid=10166 name=tethering scontext=u:r:permissioncontroller_app:s0:c166,c256,c512,c768 tcontext=u:object_r:tethering_service:s0 tclass=service_manager permissive=0
