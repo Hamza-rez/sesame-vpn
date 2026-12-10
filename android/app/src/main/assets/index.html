@@ -105,7 +105,10 @@ select option{background:#1B1F45}
 .empty{padding:40px 20px;text-align:center;color:var(--mut)}
 .empty b{display:block;color:var(--txt);font-size:16px;margin-bottom:6px}
 .form{padding:16px;display:grid;gap:10px;margin-bottom:12px}
-.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form{min-width:0}
+.form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.field input{min-width:0;width:100%}
+.form details{overflow-wrap:anywhere}
 .field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut)}
 .field input{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}
 .field input:focus{border-color:var(--teal)}
@@ -222,8 +225,8 @@ select option{background:#1B1F45}
         <details class="note t" style="margin:0"><summary><b>Suisse, Pays-Bas, Pologne, Norvège… gratuits avec Proton VPN</b></summary>
         <ol style="margin:8px 0 0;padding-left:20px;line-height:1.6">
         <li>Crée un compte gratuit sur <b>proton.me/vpn</b> (offre Free).</li>
-        <li>Sur <b>account.protonvpn.com</b> → <b>Compte</b> → copie ton <b>identifiant OpenVPN</b> et ton <b>mot de passe OpenVPN</b> (ce ne sont pas ceux de connexion).</li>
-        <li><b>Téléchargements</b> → <b>Fichiers de configuration OpenVPN</b> → plateforme Android, protocole <b>TCP</b> → serveurs <b>gratuits</b> → télécharge ceux de Suisse (CH), Pays-Bas (NL)…</li>
+        <li>Sur <b>account.proton.me</b> → menu ☰ → <b>OpenVPN</b>. Tout en haut : copie le <b>nom d'utilisateur</b> et le <b>mot de passe OpenVPN</b> (ce ne sont pas ceux de connexion).</li>
+        <li>Plus bas sur la même page : plateforme <b>Android</b>, protocole <b>TCP</b>, puis <b>Télécharger</b> les serveurs <b>-FREE#</b> de Suisse (CH), Pays-Bas (NL), Pologne (PL)…</li>
         <li>Ici : colle l'identifiant et le mot de passe OpenVPN, choisis tous les fichiers, touche <b>Ajouter</b>. Le pays est reconnu tout seul.</li></ol></details>
         <div class="row">
           <label class="field">Nom<input id="mName" placeholder="ex. Mon serveur Madrid"></label>
