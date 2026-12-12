@@ -1,0 +1,4 @@
+VPNBook : mot de passe introuvable en texte
+Test de 364 serveurs…
+Résultats : {'AUTH_FAILED': 43, 'ok': 127, 'délai': 194}
+PUBLIÉ : 174 serveurs vérifiés, 16 pays : CA:2 CN:1 DE:1 GE:1 HU:1 IN:1 JP:93 KG:1 KR:51 KZ:1 RO:2 RU:7 TH:7 TW:1 US:2 VN:2
